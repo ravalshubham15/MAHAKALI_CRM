@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MAHAKALI CRM | Customers</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            background: #F8F6F0;
+            color: #292929;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        h1 {
+            color: #292929;
+            margin: 0;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-top: 8px;
+            font-size: 14px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            background: #C5A45D;
+            color: #252525;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+            border: 1px solid #C5A45D;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: #B18F48;
+        }
+
+        .search-box {
+            margin-top: 25px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            background: #FFFFFF;
+            padding: 18px;
+            border: 1px solid #E8E2D5;
+            border-radius: 10px;
+        }
+
+        input {
+            padding: 12px 15px;
+            width: 300px;
+            max-width: 100%;
+            background: #FFFFFF;
+            color: #292929;
+            border: 1px solid #DDD5C5;
+            border-radius: 7px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #C5A45D;
+            box-shadow: 0 0 0 3px rgba(197,164,93,0.12);
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin-top: 25px;
+            background: #FFFFFF;
+            border: 1px solid #E8E2D5;
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1100px;
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid #EEEAE1;
+            font-size: 14px;
+            vertical-align: top;
+        }
+
+        th {
+            color: #8C7138;
+            background: #F5F0E5;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            white-space: nowrap;
+        }
+
+        tr:hover td {
+            background: #FCFAF5;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px;
+            color: #888;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            color: #96783D;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back:hover {
+            color: #252525;
+        }
+
+        .order-detail {
+            margin-bottom: 8px;
+            padding: 10px;
+            background: #F8F6F0;
+            border: 1px solid #EEE8DA;
+            border-radius: 6px;
+            line-height: 1.7;
+        }
+
+        .order-detail:last-child {
+            margin-bottom: 0;
+        }
+
+        .balance {
+            color: #96783D;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .amount {
+            white-space: nowrap;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .header {
+                align-items: flex-start;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+            .search-box {
+                padding: 12px;
+            }
+
+            input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div>
+            <h1>Customer Management</h1>
+            <div class="subtitle">Manage your customers and their order details.</div>
+        </div>
+
+        <a href="{% url 'customers:add' %}" class="btn">
+            + Add Customer
+        </a>
+    </div>
+
+    <form method="get" class="search-box">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search by name or mobile..."
+            value="{{ search }}"
+        >
+
+        <button type="submit" class="btn">
+            Search
+        </button>
+
+    </form>
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Customer Name</th>
+                    <th>Mobile</th>
+                    <th>WhatsApp</th>
+                    <th>GST Number</th>
+                    <th>Opening Balance</th>
+                    <th>Closing Balance</th>
+                    <th>Order Details</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for customer in customers %}
+
+                <tr>
+                    <td><strong>{{ customer.name }}</strong></td>
+                    <td>{{ customer.mobile }}</td>
+                    <td>{{ customer.whatsapp|default:"-" }}</td>
+                    <td>{{ customer.gst_number|default:"-" }}</td>
+
+                    <td class="amount">
+                        ₹{{ customer.opening_balance }}
+                    </td>
+
+                    <td class="balance">
+                        ₹{{ customer.closing_balance }}
+                    </td>
+
+                    <td>
+                        {% for order in customer.orders.all %}
+
+                            <div class="order-detail">
+                                <strong>{{ order.order_number }}</strong><br>
+                                {{ order.material_details }}<br>
+                                {{ order.quantity }} KG × ₹{{ order.rate_per_kg }}<br>
+                                <strong>Total: ₹{{ order.total_amount }}</strong>
+                            </div>
+
+                        {% empty %}
+
+                            <span style="color:#999;">
+                                No orders
+                            </span>
+
+                        {% endfor %}
+                    </td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="7" class="empty">
+                        No customers found.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <a href="/" class="back">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

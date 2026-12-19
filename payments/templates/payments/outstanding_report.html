@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outstanding Payments | MAHAKALI CRM</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #F8F6F0;
+            color: #252525;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-top: 8px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 11px 18px;
+            background: #C5A45D;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-dark {
+            background: #252525;
+        }
+
+        .summary {
+            background: white;
+            border: 1px solid #E8E2D5;
+            border-left: 5px solid #C5A45D;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .summary-label {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .summary-value {
+            font-size: 30px;
+            font-weight: bold;
+            color: #B38D3D;
+            margin-top: 10px;
+        }
+
+        .summary-count {
+            color: #777;
+            margin-top: 8px;
+        }
+
+        .search-box {
+            background: white;
+            border: 1px solid #E8E2D5;
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .search-box input {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .table-container {
+            background: white;
+            border: 1px solid #E8E2D5;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: #252525;
+            color: white;
+            font-size: 13px;
+        }
+
+        td {
+            font-size: 14px;
+        }
+
+        .amount {
+            color: #B45309;
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 40px;
+            color: #777;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div>
+            <h1>Outstanding Payments</h1>
+            <div class="subtitle">
+                Customer-wise pending payment report
+            </div>
+        </div>
+
+        <div class="buttons">
+            <a href="{% url 'dashboard' %}" class="btn btn-dark">
+                Dashboard
+            </a>
+
+            <a href="{% url 'payments:list' %}" class="btn">
+                Payments
+            </a>
+        </div>
+    </div>
+
+    <div class="summary">
+        <div class="summary-label">
+            Total Outstanding Amount
+        </div>
+
+        <div class="summary-value">
+            ₹{{ total_outstanding|floatformat:2 }}
+        </div>
+
+        <div class="summary-count">
+            {{ customer_count }} customers have pending balances
+        </div>
+    </div>
+
+    <form method="GET" class="search-box">
+        <input
+            type="text"
+            name="search"
+            placeholder="Search customer name or mobile..."
+            value="{{ search }}"
+        >
+
+        <button type="submit" class="btn">
+            Search
+        </button>
+
+        <a href="{% url 'payments:outstanding' %}" class="btn btn-dark">
+            Reset
+        </a>
+    </form>
+
+    <div class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>NO.</th>
+                    <th>CUSTOMER NAME</th>
+                    <th>MOBILE</th>
+                    <th>OUTSTANDING AMOUNT</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for item in outstanding_customers %}
+
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+
+                    <td>
+                        <strong>{{ item.customer.name }}</strong>
+                    </td>
+
+                    <td>{{ item.customer.mobile }}</td>
+
+                    <td class="amount">
+                        ₹{{ item.balance|floatformat:2 }}
+                    </td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="4" class="empty">
+                        No outstanding payments found.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

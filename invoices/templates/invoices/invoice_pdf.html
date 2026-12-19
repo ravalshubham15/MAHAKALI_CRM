@@ -1,0 +1,605 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+
+<style>
+    @page {
+        size: A4;
+        margin: 15px;
+    }
+
+    body {
+        font-family: Helvetica, Arial, sans-serif;
+        font-size: 8px;
+        color: #222;
+        margin: 0;
+        padding: 0;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+    }
+
+    td, th {
+        border: 1px solid #777;
+        padding: 5px;
+        vertical-align: middle;
+        word-wrap: break-word;
+    }
+
+    .outer {
+        border: 1.5px solid #555;
+        padding: 0;
+    }
+
+    .no-border {
+        border: none;
+    }
+
+    .no-border td {
+        border: none;
+    }
+
+    .company {
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    .heading {
+        font-size: 15px;
+        font-weight: bold;
+        text-align: center;
+        letter-spacing: 3px;
+    }
+
+    .section {
+        background-color: #eeeeee;
+        font-weight: bold;
+    }
+
+    .right {
+        text-align: right;
+    }
+
+    .center {
+        text-align: center;
+    }
+
+    .bold {
+        font-weight: bold;
+    }
+
+    .total {
+        font-size: 11px;
+        font-weight: bold;
+    }
+
+    .small {
+        font-size: 7px;
+    }
+
+    .logo-cell {
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    .logo {
+        width: 105px;
+        height: auto;
+    }
+
+    .company-info {
+        line-height: 1.5;
+    }
+
+    .invoice-info td {
+        padding: 5px;
+    }
+
+    .customer-title {
+        font-weight: bold;
+        font-size: 8px;
+        border-bottom: 1px solid #ddd;
+        padding-bottom: 5px;
+    }
+
+    .customer-name {
+        font-size: 10px;
+        font-weight: bold;
+    }
+
+    .item-table th {
+        text-align: left;
+        background-color: #eeeeee;
+        font-weight: bold;
+        font-size: 7px;
+    }
+
+    .item-table td {
+        padding: 5px 4px;
+        vertical-align: top;
+    }
+
+    .item-description {
+        font-weight: bold;
+        line-height: 1.4;
+    }
+
+    .summary-table td {
+        padding: 6px;
+    }
+
+    .hsn-table th {
+        background-color: #eeeeee;
+        text-align: center;
+        font-size: 7px;
+    }
+
+    .hsn-table td {
+        padding: 5px;
+    }
+
+    .bank-details {
+        line-height: 1.7;
+    }
+
+    .signature {
+        text-align: center;
+        vertical-align: bottom;
+    }
+
+    .signature-line {
+        border-top: 1px solid #555;
+        padding-top: 5px;
+        margin-top: 30px;
+    }
+
+    .notes {
+        line-height: 1.5;
+    }
+
+    .footer {
+        text-align: center;
+        color: #888;
+        font-size: 7px;
+        padding: 8px;
+    }
+</style>
+</head>
+
+<body>
+
+<table class="outer">
+
+<!-- COMPANY HEADER -->
+
+<tr>
+    <td width="20%" class="logo-cell">
+        <img src="{% static 'invoices/images/mahakali-logo.jpeg' %}" class="logo">
+    </td>
+
+    <td width="45%" class="company-info">
+        <div class="company">
+            MAHAKALI GRINDING WORKS
+        </div>
+
+        <b>GSTIN 24AKGPP5780N1Z9</b><br>
+
+        59 Vinayak Industrial Estate, Road No 5 Kathwada,<br>
+        Ahmedabad 382430<br>
+
+        Mobile 7778992355 | Email<br>
+        mahakaligrindingworks@gmail.com
+    </td>
+
+    <td width="35%" style="padding:0;">
+
+        <div class="heading">
+            TAX INVOICE
+        </div>
+
+        <div class="center small" style="padding:5px;">
+            ORIGINAL FOR RECIPIENT
+        </div>
+
+        <table class="invoice-info">
+            <tr>
+                <td width="43%" class="bold">Invoice #:</td>
+                <td>{{ invoice.invoice_number }}</td>
+            </tr>
+
+            <tr>
+                <td class="bold">Invoice Date:</td>
+                <td>{{ invoice.invoice_date|date:"d M Y" }}</td>
+            </tr>
+
+            <tr>
+                <td class="bold">Place of Supply:</td>
+                <td>{{ invoice.place_of_supply }}</td>
+            </tr>
+
+            <tr>
+                <td class="bold">Due Date:</td>
+                <td>
+                    {% if invoice.due_date %}
+                        {{ invoice.due_date|date:"d M Y" }}
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+            </tr>
+        </table>
+
+    </td>
+</tr>
+
+<!-- CUSTOMER DETAILS -->
+
+<tr>
+    <td colspan="2" width="50%">
+
+        <div class="customer-title">
+            CUSTOMER DETAILS:
+        </div>
+
+        <br>
+
+        <div class="customer-name">
+            {{ customer.name }}
+        </div>
+
+        GSTIN: {{ customer.gst_number|default:"N/A" }}<br>
+
+        <b>Billing address:</b><br>
+
+        {{ customer.address|default:"N/A" }}<br>
+
+        Mobile: {{ customer.mobile }}
+
+    </td>
+
+    <td width="50%">
+
+        <div class="customer-title">
+            SHIPPING ADDRESS:
+        </div>
+
+        <br>
+
+        {{ invoice.shipping_address|default:customer.address|default:"N/A" }}
+
+    </td>
+</tr>
+
+<!-- ITEMS TABLE -->
+
+<tr>
+<td colspan="3" style="padding:0;">
+
+<table class="item-table">
+
+<thead>
+<tr>
+    <th width="4%">#</th>
+    <th width="29%">Item</th>
+    <th width="8%">HSN/SAC</th>
+    <th width="9%">Rate/Item</th>
+    <th width="6%">Qty</th>
+    <th width="13%">Taxable Value</th>
+    <th width="7%">Tax %</th>
+    <th width="11%">Tax Amount</th>
+    <th width="13%">Amount</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for item in invoice.items.all %}
+
+<tr>
+    <td>{{ forloop.counter }}</td>
+
+    <td class="item-description">
+        {{ item.description }}
+    </td>
+
+    <td>{{ item.hsn_sac|default:"-" }}</td>
+
+    <td class="right">
+        Rs.{{ item.rate|floatformat:2 }}
+    </td>
+
+    <td class="right">
+        {{ item.quantity }}
+    </td>
+
+    <td class="right">
+        Rs.{{ item.taxable_value|floatformat:2 }}
+    </td>
+
+    <td class="right">
+        {{ item.gst_rate }}%
+    </td>
+
+    <td class="right">
+        Rs.{{ item.tax_amount|floatformat:2 }}
+    </td>
+
+    <td class="right bold">
+        Rs.{{ item.amount|floatformat:2 }}
+    </td>
+</tr>
+
+{% empty %}
+
+<tr>
+    <td colspan="9" class="center">
+        No items found.
+    </td>
+</tr>
+
+{% endfor %}
+
+</tbody>
+</table>
+
+</td>
+</tr>
+
+<!-- TOTAL SUMMARY -->
+
+<tr>
+<td colspan="3" style="padding:0;">
+
+<table class="summary-table">
+
+<tr>
+    <td colspan="7" class="bold">
+        Total Items / Qty:
+        {{ invoice.items.count }} /
+        {{ total_quantity|default:"-" }}
+    </td>
+
+    <td colspan="2" class="right bold">
+        Taxable Amount<br>
+        Rs.{{ invoice.total_taxable_amount|floatformat:2 }}
+    </td>
+</tr>
+
+{% if invoice.tax_type == "CGST_SGST" %}
+
+<tr>
+    <td colspan="7" class="right bold">
+        CGST 9%
+    </td>
+
+    <td colspan="2" class="right">
+        Rs.{{ invoice.cgst_amount|floatformat:2 }}
+    </td>
+</tr>
+
+<tr>
+    <td colspan="7" class="right bold">
+        SGST 9%
+    </td>
+
+    <td colspan="2" class="right">
+        Rs.{{ invoice.sgst_amount|floatformat:2 }}
+    </td>
+</tr>
+
+{% else %}
+
+<tr>
+    <td colspan="7" class="right bold">
+        IGST
+    </td>
+
+    <td colspan="2" class="right">
+        Rs.{{ invoice.igst_amount|floatformat:2 }}
+    </td>
+</tr>
+
+{% endif %}
+
+<tr>
+    <td colspan="7" class="right total">
+        Total
+    </td>
+
+    <td colspan="2" class="right total">
+        Rs.{{ invoice.total_amount|floatformat:2 }}
+    </td>
+</tr>
+
+</table>
+
+</td>
+</tr>
+
+<!-- AMOUNT IN WORDS -->
+
+<tr>
+    <td colspan="3">
+        <i>
+            Total amount (in words):
+            {{ amount_words }}.
+        </i>
+    </td>
+</tr>
+
+<!-- HSN SUMMARY -->
+
+<tr>
+<td colspan="3" style="padding:0;">
+
+<table class="hsn-table">
+
+<tr class="section">
+    <td colspan="7">
+        HSN/SAC TAX SUMMARY
+    </td>
+</tr>
+
+<tr>
+    <th rowspan="2" width="15%">HSN/SAC</th>
+    <th rowspan="2" width="19%">Taxable Value</th>
+    <th colspan="2" width="24%">Central Tax</th>
+    <th colspan="2" width="24%">State Tax</th>
+    <th rowspan="2" width="18%">Total Tax Amount</th>
+</tr>
+
+<tr>
+    <th>Rate</th>
+    <th>Amount</th>
+    <th>Rate</th>
+    <th>Amount</th>
+</tr>
+
+{% for item in hsn_summary %}
+
+<tr>
+    <td>{{ item.hsn_sac }}</td>
+
+    <td class="right">
+        Rs.{{ item.taxable_value|floatformat:2 }}
+    </td>
+
+    {% if invoice.tax_type == "CGST_SGST" %}
+
+        <td class="right">
+            {{ item.half_gst_rate|floatformat:2|default:"0" }}%
+        </td>
+
+        <td class="right">
+            Rs.{{ item.central_tax_amount|floatformat:2 }}
+        </td>
+
+        <td class="right">
+            {{ item.half_gst_rate|floatformat:2|default:"0" }}%
+        </td>
+
+        <td class="right">
+            Rs.{{ item.state_tax_amount|floatformat:2 }}
+        </td>
+
+    {% else %}
+
+        <td colspan="2" class="center">-</td>
+        <td colspan="2" class="center">-</td>
+
+    {% endif %}
+
+    <td class="right">
+        Rs.{{ item.tax_amount|floatformat:2 }}
+    </td>
+</tr>
+
+{% endfor %}
+
+<tr class="bold">
+    <td>TOTAL</td>
+
+    <td class="right">
+        Rs.{{ invoice.total_taxable_amount|floatformat:2 }}
+    </td>
+
+    {% if invoice.tax_type == "CGST_SGST" %}
+
+        <td class="center">-</td>
+
+        <td class="right">
+            Rs.{{ invoice.cgst_amount|floatformat:2 }}
+        </td>
+
+        <td class="center">-</td>
+
+        <td class="right">
+            Rs.{{ invoice.sgst_amount|floatformat:2 }}
+        </td>
+
+    {% else %}
+
+        <td colspan="4" class="center">IGST</td>
+
+    {% endif %}
+
+    <td class="right">
+        Rs.{{ invoice.total_tax_amount|floatformat:2 }}
+    </td>
+</tr>
+
+</table>
+
+</td>
+</tr>
+
+<!-- BANK / UPI / SIGNATURE -->
+
+<tr>
+
+    <td width="55%" class="bank-details">
+
+        <b>BANK DETAILS:</b><br><br>
+
+        Bank: <b>Bank of Baroda</b><br>
+
+        Account #: 033602000001220<br>
+
+        IFSC: <b>BARB0INDRAK</b><br>
+
+        Branch: I.E, RAKHIAL, Ahmedabad 380021
+
+    </td>
+
+    <td width="20%" class="center">
+
+        <b>PAY USING UPI:</b><br><br>
+
+        <span class="small">
+            [Scan &amp; Pay with UPI]
+        </span>
+
+    </td>
+
+    <td width="25%" class="signature">
+
+        For MAHAKALI GRINDING WORKS
+
+        <div class="signature-line">
+            Authorized Signatory
+        </div>
+
+    </td>
+
+</tr>
+
+<!-- NOTES -->
+
+<tr>
+    <td colspan="3" class="notes">
+
+        <b>NOTES:</b><br><br>
+
+        {{ invoice.notes|default:"Thank you for the Business" }}
+
+    </td>
+</tr>
+
+<!-- FOOTER -->
+
+<tr>
+    <td colspan="3" class="footer">
+        Page 1/1 | This is a digitally signed document.
+    </td>
+</tr>
+
+</table>
+
+</body>
+</html>

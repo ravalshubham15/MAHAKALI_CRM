@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create GST Invoice | MAHAKALI CRM</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            background: #F8F6F0;
+            color: #292929;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: #FFFFFF;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #E8E2D5;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+        }
+
+        h1 {
+            color: #252525;
+            margin-top: 0;
+            margin-bottom: 25px;
+            font-size: 27px;
+            border-bottom: 3px solid #C5A45D;
+            padding-bottom: 15px;
+        }
+
+        h2 {
+            color: #A88945;
+            font-size: 19px;
+            margin-top: 25px;
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin: 12px 0 7px;
+            color: #292929;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 11px 12px;
+            background: #FFFFFF;
+            color: #292929;
+            border: 1px solid #DCD5C7;
+            border-radius: 6px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #C5A45D;
+            box-shadow: 0 0 0 3px rgba(197, 164, 93, 0.12);
+        }
+
+        textarea {
+            min-height: 85px;
+            resize: vertical;
+        }
+
+        input[type="checkbox"] {
+            width: auto;
+            accent-color: #C5A45D;
+            margin-right: 7px;
+        }
+
+        input[type="file"] {
+            padding: 8px;
+        }
+
+        input[type="number"] {
+            appearance: textfield;
+        }
+
+        .item {
+            padding: 20px;
+            margin: 18px 0;
+            background: #FBF9F4;
+            border: 1px solid #E8D9B5;
+            border-left: 4px solid #C5A45D;
+            border-radius: 8px;
+        }
+
+        .item p {
+            margin: 12px 0;
+        }
+
+        .container form > p {
+            margin: 14px 0;
+        }
+
+        .container form > p label {
+            margin-bottom: 7px;
+        }
+
+        .item p label {
+            margin-top: 0;
+        }
+
+        .container hr {
+            border: none;
+            border-top: 1px solid #E8E2D5;
+            margin: 28px 0;
+        }
+
+        button,
+        .back {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 15px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .add {
+            background: #E8D9B5;
+            color: #292929;
+            border: 1px solid #C5A45D;
+        }
+
+        .add:hover {
+            background: #DCC797;
+        }
+
+        .save {
+            background: #C5A45D;
+            color: #252525;
+            font-weight: bold;
+        }
+
+        .save:hover {
+            background: #B18F48;
+        }
+
+        .back {
+            background: #252525;
+            color: #FFFFFF;
+        }
+
+        .back:hover {
+            background: #444444;
+        }
+
+        .errorlist {
+            color: #B94040;
+            font-size: 13px;
+            margin: 7px 0;
+            padding-left: 20px;
+        }
+
+        .errors {
+            color: #B94040;
+            margin: 10px 0;
+            font-size: 13px;
+        }
+
+        .errors ul {
+            padding-left: 20px;
+        }
+
+        .helptext {
+            display: block;
+            color: #777777;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .form-actions button,
+        .form-actions .back {
+            margin-top: 0;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .container {
+                padding: 18px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+            h2 {
+                font-size: 17px;
+            }
+
+            .item {
+                padding: 14px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .form-actions button,
+            .form-actions .back {
+                width: 100%;
+                text-align: center;
+            }
+
+            #add-item {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Create GST Invoice</h1>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <h2>Invoice Details</h2>
+
+        {{ form.non_field_errors }}
+        {{ form.as_p }}
+
+        <hr>
+
+        <h2>Invoice Items</h2>
+
+        {{ formset.management_form }}
+        {{ formset.non_form_errors }}
+
+        <div id="items-container">
+
+            {% for item_form in formset %}
+
+                <div class="item">
+
+                    {{ item_form.as_p }}
+
+                    {% if item_form.errors %}
+                        <div class="errors">
+                            {{ item_form.errors }}
+                        </div>
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        <button type="button" class="add" id="add-item">
+            + Add Another Item
+        </button>
+
+        <div id="empty-form" style="display:none;">
+
+            <div class="item">
+
+                {{ formset.empty_form.as_p }}
+
+            </div>
+
+        </div>
+
+        <div class="form-actions">
+
+            <button type="submit" class="save">
+                Save Invoice
+            </button>
+
+            <a href="{% url 'invoices:list' %}" class="back">
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+<script>
+
+    // Material Auto Fill Function
+    function setupMaterialAutoFill(item) {
+
+        const materialSelect = item.querySelector(
+            'select[name$="-material"]'
+        );
+
+        if (!materialSelect) return;
+
+        materialSelect.addEventListener("change", function () {
+
+            const option = this.options[this.selectedIndex];
+
+            if (!option.value) return;
+
+            const description = item.querySelector(
+                'input[name$="-description"]'
+            );
+
+            const hsn = item.querySelector(
+                'input[name$="-hsn_sac"]'
+            );
+
+            const rate = item.querySelector(
+                'input[name$="-rate"]'
+            );
+
+            const gst = item.querySelector(
+                'input[name$="-gst_rate"]'
+            );
+
+            if (description) {
+                description.value = option.dataset.name || "";
+            }
+
+            if (hsn) {
+                hsn.value = option.dataset.hsn || "";
+            }
+
+            if (rate) {
+                rate.value = option.dataset.rate || "0";
+            }
+
+            if (gst) {
+                gst.value = option.dataset.gst || "18";
+            }
+
+        });
+
+    }
+
+
+    // Existing Invoice Items
+    document.querySelectorAll(".item").forEach(function(item) {
+        setupMaterialAutoFill(item);
+    });
+
+
+    // Add Another Item
+    const addButton = document.getElementById("add-item");
+
+    const container = document.getElementById("items-container");
+
+    const totalForms = document.getElementById("id_items-TOTAL_FORMS");
+
+    const emptyForm = document.getElementById("empty-form").innerHTML;
+
+
+    addButton.addEventListener("click", function () {
+
+        let formNumber = parseInt(totalForms.value);
+
+        let newForm = emptyForm.replace(/__prefix__/g, formNumber);
+
+        container.insertAdjacentHTML("beforeend", newForm);
+
+        const newItem = container.lastElementChild;
+
+        setupMaterialAutoFill(newItem);
+
+        totalForms.value = formNumber + 1;
+
+    });
+
+</script>
+
+</body>
+</html>

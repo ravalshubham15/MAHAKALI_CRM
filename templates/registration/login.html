@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAHAKALI CRM | Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #F8F6F0;
+            font-family: Arial, sans-serif;
+            color: #292929;
+            padding: 20px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            background: #FFFFFF;
+            padding: 40px;
+            border: 1px solid #E8D9B5;
+            border-radius: 14px;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.10);
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .brand h1 {
+            color: #C5A45D;
+            font-size: 30px;
+            letter-spacing: 2px;
+        }
+
+        .brand p {
+            color: #777;
+            margin-top: 8px;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 21px;
+            color: #292929;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 8px;
+            color: #444;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            background: #FAF9F6;
+            color: #292929;
+            border: 1px solid #E8E2D5;
+            border-radius: 7px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #C5A45D;
+            box-shadow: 0 0 0 3px rgba(197, 164, 93, 0.12);
+        }
+
+        input::placeholder {
+            color: #999;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 7px;
+            background: #C5A45D;
+            color: #FFFFFF;
+            font-weight: bold;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #A98945;
+            transform: translateY(-1px);
+        }
+
+        .error {
+            color: #C0392B;
+            background: #FCEDEA;
+            border: 1px solid #F2C8C2;
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 12px;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #888;
+            font-size: 12px;
+        }
+
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 28px 22px;
+            }
+
+            .brand h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-card">
+
+    <div class="brand">
+        <h1>MAHAKALI</h1>
+        <p>GRINDING WORKS</p>
+    </div>
+
+    <h2>Welcome Back</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <label>Username</label>
+        <input type="text"
+               name="username"
+               placeholder="Enter username"
+               required
+               autofocus>
+
+        <label>Password</label>
+        <input type="password"
+               name="password"
+               placeholder="Enter password"
+               required>
+
+        {% if form.errors %}
+            <p class="error">
+                Invalid username or password.
+                Please try again.
+            </p>
+        {% endif %}
+
+        {% if next %}
+            <input type="hidden" name="next" value="{{ next }}">
+        {% endif %}
+
+        <button type="submit">LOGIN</button>
+    </form>
+
+    <div class="footer">
+        © 2026 MAHAKALI CRM. All Rights Reserved.
+    </div>
+
+</div>
+
+</body>
+</html>

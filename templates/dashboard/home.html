@@ -1,0 +1,429 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAHAKALI CRM | Dashboard</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #F8F6F0;
+    color: #292929;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 245px;
+    flex-shrink: 0;
+    background: #252525;
+    padding: 25px 15px;
+    border-right: 1px solid #DED6C5;
+}
+
+.logo {
+    text-align: center;
+    color: #D6BD83;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 10px;
+    color: #C5C0B5;
+    letter-spacing: 2px;
+    margin-bottom: 35px;
+}
+
+.nav-title {
+    color: #A69F90;
+    font-size: 11px;
+    margin: 25px 10px 12px;
+    letter-spacing: 1px;
+}
+
+.nav-link {
+    display: block;
+    padding: 13px;
+    margin-bottom: 6px;
+    color: #E5E0D7;
+    text-decoration: none;
+    border-radius: 7px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #E8D9B5;
+    color: #292929;
+}
+
+.main {
+    flex: 1;
+    padding: 30px;
+    min-width: 0;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 35px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #E8E2D5;
+}
+
+.topbar h2 {
+    color: #A88B4C;
+    font-size: 25px;
+}
+
+.profile {
+    color: #555;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.profile-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.profile-links a {
+    color: #94783D;
+    text-decoration: none;
+    border: 1px solid #D8C69B;
+    background: #FFFEFA;
+    padding: 9px 12px;
+    border-radius: 7px;
+    transition: 0.2s;
+}
+
+.profile-links a:hover {
+    background: #F0E7D2;
+}
+
+.profile-links .outstanding-btn {
+    background: #C5A45D;
+    color: white;
+    border-color: #C5A45D;
+    font-weight: bold;
+}
+
+.profile-links .outstanding-btn:hover {
+    background: #A88B4C;
+}
+
+.logout button {
+    background: #F0E7D2;
+    color: #735B2D;
+    border: 1px solid #D8C69B;
+    border-radius: 7px;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.logout button:hover {
+    background: #E5D4AC;
+}
+
+.welcome {
+    margin-bottom: 25px;
+}
+
+.welcome h3 {
+    font-size: 22px;
+    margin-bottom: 8px;
+    color: #292929;
+}
+
+.welcome p {
+    color: #817D73;
+    font-size: 14px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: #FFFFFF;
+    border: 1px solid #E8E2D5;
+    border-top: 3px solid #C5A45D;
+    border-radius: 10px;
+    padding: 22px;
+    box-shadow: 0 3px 12px rgba(70, 55, 25, 0.04);
+    transition: 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(70, 55, 25, 0.09);
+}
+
+.card p {
+    color: #77736B;
+    font-size: 13px;
+}
+
+.card h2 {
+    color: #A88B4C;
+    margin-top: 15px;
+    font-size: 28px;
+    overflow-wrap: anywhere;
+}
+
+.card span {
+    display: block;
+    color: #99948A;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.section {
+    margin-top: 30px;
+    background: #FFFFFF;
+    border: 1px solid #E8E2D5;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 3px 12px rgba(70, 55, 25, 0.04);
+}
+
+.section h3 {
+    color: #A88B4C;
+    margin-bottom: 15px;
+    font-size: 19px;
+}
+
+.section p {
+    color: #77736B;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+@media(max-width: 1100px) {
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 700px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 15px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .subtitle {
+        margin-bottom: 15px;
+    }
+
+    .nav-title {
+        display: none;
+    }
+
+    .logo,
+    .subtitle {
+        width: 100%;
+    }
+
+    .nav-link {
+        font-size: 12px;
+        padding: 10px;
+        margin: 0;
+    }
+
+    .main {
+        padding: 18px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .profile {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="logo">MAHAKALI</div>
+        <div class="subtitle">GRINDING WORKS</div>
+
+        <div class="nav-title">MAIN MENU</div>
+
+        <a href="/" class="nav-link active">Dashboard</a>
+        <a href="{% url 'customers:list' %}" class="nav-link">Customers</a>
+        <a href="{% url 'customers:orders' %}" class="nav-link">Orders</a>
+        <a href="{% url 'stock:list' %}" class="nav-link">Materials & Stock</a>
+        <a href="{% url 'payments:list' %}" class="nav-link">Payments</a>
+
+        <a href="{% url 'payments:outstanding' %}" class="nav-link">
+            Outstanding Payments
+        </a>
+
+        <a href="{% url 'invoices:list' %}" class="nav-link">Invoices</a>
+        <a href="{% url 'expenses:list' %}" class="nav-link">Expenses</a>
+        <a href="{% url 'reminders:list' %}" class="nav-link">Reminders</a>
+        <a href="{% url 'reports:dashboard' %}" class="nav-link">Reports</a>
+
+        <div class="nav-title">MY ACCOUNT</div>
+
+        <a href="{% url 'accounts:profile' %}" class="nav-link">
+            My Profile
+        </a>
+
+        <a href="{% url 'accounts:change_password' %}" class="nav-link">
+            Change Password
+        </a>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <h2>Dashboard</h2>
+
+            <div class="profile">
+
+                <span>
+                    {{ user.username }} |
+                    {{ user.get_role_display }}
+                </span>
+
+                <div class="profile-links">
+
+                    <a href="{% url 'accounts:profile' %}">
+                        My Profile
+                    </a>
+
+                    <a href="{% url 'accounts:change_password' %}">
+                        Change Password
+                    </a>
+
+                    <a href="{% url 'payments:outstanding' %}"
+                       class="outstanding-btn">
+                        Outstanding Payments
+                    </a>
+
+                </div>
+
+                <form method="post"
+                      action="{% url 'logout' %}"
+                      class="logout">
+
+                    {% csrf_token %}
+
+                    <button type="submit">
+                        Logout
+                    </button>
+
+                </form>
+
+            </div>
+
+        </header>
+
+        <div class="welcome">
+
+            <h3>Welcome, {{ user.username }}!</h3>
+
+            <p>Here is your business overview.</p>
+
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <p>Total Customers</p>
+                <h2>{{ total_customers }}</h2>
+                <span>Registered customers</span>
+            </div>
+
+            <div class="card">
+                <p>Total Orders</p>
+                <h2>{{ total_orders }}</h2>
+                <span>All grinding orders</span>
+            </div>
+
+            <div class="card">
+                <p>Pending Payments</p>
+                <h2>Rs. {{ pending_payments }}</h2>
+                <span>Outstanding amount</span>
+            </div>
+
+            <div class="card">
+                <p>Total Stock</p>
+                <h2>{{ total_stock }}</h2>
+                <span>Material overview</span>
+            </div>
+
+        </div>
+
+        <div class="section">
+
+            <h3>Business Overview</h3>
+
+            <p>
+                Welcome to MAHAKALI CRM.
+                Manage your customers, orders, stock,
+                payments and business activities
+                from one place.
+            </p>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

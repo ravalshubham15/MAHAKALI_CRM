@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Stock History | MAHAKALI CRM</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #F8F6F0;
+            color: #252525;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: 27px;
+            margin-bottom: 7px;
+        }
+
+        .subtitle {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 11px 18px;
+            background: #C5A45D;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            opacity: 0.85;
+        }
+
+        .btn-dark {
+            background: #252525;
+        }
+
+        .btn-dark:hover {
+            background: #444;
+        }
+
+        .btn-light {
+            background: #E9E3D5;
+            color: #252525;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #E8E2D5;
+            border-radius: 10px;
+            padding: 22px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th {
+            background: #F8F6F0;
+            color: #555;
+            text-align: left;
+            padding: 15px 12px;
+            font-size: 12px;
+            text-transform: uppercase;
+            border-bottom: 1px solid #E8E2D5;
+        }
+
+        td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #F0EDE5;
+            font-size: 14px;
+        }
+
+        tr:hover td {
+            background: #FCFBF8;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .stock-in {
+            background: #E5F5E9;
+            color: #218838;
+        }
+
+        .stock-out {
+            background: #FCE8E8;
+            color: #C0392B;
+        }
+
+        .quantity {
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 45px 15px;
+            color: #888;
+        }
+
+        .empty h3 {
+            color: #444;
+            margin-bottom: 8px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            .card {
+                padding: 12px;
+            }
+
+            .actions {
+                width: 100%;
+            }
+
+            .actions .btn {
+                flex: 1;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <div>
+            <h1>Stock History</h1>
+
+            <p class="subtitle">
+                Complete record of all stock in and stock out transactions.
+            </p>
+        </div>
+
+        <div class="actions">
+
+            <a href="{% url 'dashboard' %}" class="btn btn-dark">
+                ← Dashboard
+            </a>
+
+            <a href="{% url 'stock:list' %}" class="btn btn-light">
+                Back to Stock
+            </a>
+
+            <a href="{% url 'stock:stock_in' %}" class="btn">
+                + Stock In
+            </a>
+
+            <a href="{% url 'stock:stock_out' %}" class="btn">
+                - Stock Out
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Material</th>
+                        <th>Movement</th>
+                        <th>Quantity</th>
+                        <th>Unit</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for movement in movements %}
+
+                    <tr>
+
+                        <td>
+                            {{ movement.movement_date|date:"d M Y" }}
+                        </td>
+
+                        <td>
+                            <strong>{{ movement.material.name }}</strong>
+                        </td>
+
+                        <td>
+                            {% if movement.movement_type == 'IN' %}
+                                <span class="badge stock-in">
+                                    Stock In
+                                </span>
+                            {% else %}
+                                <span class="badge stock-out">
+                                    Stock Out
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td class="quantity">
+                            {% if movement.movement_type == 'IN' %}
+                                +{{ movement.quantity }}
+                            {% else %}
+                                -{{ movement.quantity }}
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {{ movement.material.unit }}
+                        </td>
+
+                        <td>
+                            {% if movement.notes %}
+                                {{ movement.notes }}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="6">
+
+                            <div class="empty">
+                                <h3>No Stock History Found</h3>
+
+                                <p>
+                                    Stock In and Stock Out transactions
+                                    will appear here.
+                                </p>
+                            </div>
+
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

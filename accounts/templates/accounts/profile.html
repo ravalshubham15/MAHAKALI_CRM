@@ -1,0 +1,285 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | MAHAKALI CRM</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            background: #F8F6F0;
+            color: #292929;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 30px auto;
+            background: #FFFFFF;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #E8E2D5;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+        }
+
+        h1 {
+            color: #252525;
+            margin-top: 0;
+            margin-bottom: 8px;
+            font-size: 27px;
+        }
+
+        .subtitle {
+            color: #777777;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .section-title {
+            color: #A88945;
+            font-size: 15px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        label {
+            display: block;
+            margin: 17px 0 8px;
+            color: #A88945;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #E0D9CA;
+            background: #FFFFFF;
+            color: #292929;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .form-control:focus {
+            border-color: #C5A45D;
+            box-shadow: 0 0 0 3px rgba(197, 164, 93, 0.12);
+        }
+
+        .form-control::placeholder {
+            color: #999999;
+        }
+
+        button, .link {
+            display: inline-block;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 22px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        button {
+            background: #C5A45D;
+            color: #252525;
+        }
+
+        button:hover {
+            background: #B18F48;
+        }
+
+        .link {
+            background: #252525;
+            color: #FFFFFF;
+        }
+
+        .link:hover {
+            background: #444444;
+        }
+
+        .messages {
+            background: #E8F4EA;
+            color: #27623A;
+            padding: 12px 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            border: 1px solid #C9E4D0;
+            font-size: 14px;
+        }
+
+        .errors {
+            color: #B94040;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .account-info {
+            background: #FBF9F4;
+            padding: 18px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            color: #555555;
+            line-height: 2;
+            border: 1px solid #E8E2D5;
+            font-size: 14px;
+        }
+
+        .account-info strong {
+            color: #A88945;
+            display: inline-block;
+            min-width: 105px;
+        }
+
+        .form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .change-password {
+            display: inline-block;
+            margin-top: 25px;
+            padding-top: 18px;
+            border-top: 1px solid #E8E2D5;
+            width: 100%;
+        }
+
+        .change-password a {
+            color: #A88945;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .change-password a:hover {
+            color: #80652D;
+            text-decoration: underline;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 20px;
+                margin: 15px auto;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .form-actions button,
+            .form-actions .link {
+                width: 100%;
+                text-align: center;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>My Profile</h1>
+
+    <p class="subtitle">
+        Manage your MAHAKALI CRM account details.
+    </p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="messages">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="section-title">
+        ACCOUNT INFORMATION
+    </div>
+
+    <div class="account-info">
+
+        <strong>Username:</strong>
+        {{ request.user.username }}<br>
+
+        <strong>Role:</strong>
+        {{ request.user.get_role_display }}<br>
+
+        <strong>Last Login:</strong>
+        {{ request.user.last_login|date:"d M Y, h:i A" }}
+
+    </div>
+
+    <div class="section-title">
+        PROFILE DETAILS
+    </div>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {% for field in form %}
+
+            <label for="{{ field.id_for_label }}">
+                {{ field.label }}
+            </label>
+
+            {{ field }}
+
+            {% if field.errors %}
+                <div class="errors">
+                    {{ field.errors }}
+                </div>
+            {% endif %}
+
+        {% endfor %}
+
+        <div class="form-actions">
+
+            <button type="submit">
+                Save Profile
+            </button>
+
+            <a href="/" class="link">
+                Back to Dashboard
+            </a>
+
+        </div>
+
+    </form>
+
+    <div class="change-password">
+
+        <a href="{% url 'accounts:change_password' %}">
+            Change Password →
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

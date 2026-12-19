@@ -1,0 +1,533 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reminders | MAHAKALI CRM</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            background: #F8F6F0;
+            color: #292929;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+            background: #FFFFFF;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #E8E2D5;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+        }
+
+        h1 {
+            color: #292929;
+            margin: 0;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 15px;
+            border-radius: 6px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .add, .edit {
+            background: #C5A45D;
+            color: #FFFFFF;
+        }
+
+        .add:hover, .edit:hover {
+            background: #AD8C48;
+        }
+
+        .complete {
+            background: #397B59;
+            color: white;
+        }
+
+        .delete {
+            background: #C0392B;
+            color: white;
+        }
+
+        .back {
+            background: #292929;
+            color: white;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat {
+            background: #F8F6F0;
+            padding: 18px;
+            border-radius: 8px;
+            border: 1px solid #E8E2D5;
+        }
+
+        .stat h3 {
+            color: #8B7138;
+            margin-top: 0;
+            font-size: 14px;
+        }
+
+        .stat p {
+            font-size: 25px;
+            font-weight: bold;
+            margin-bottom: 0;
+            color: #292929;
+        }
+
+        .section-title {
+            color: #8B7138;
+            margin: 30px 0 15px;
+            font-size: 20px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin-bottom: 25px;
+            border: 1px solid #E8E2D5;
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 900px;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #F1EBDD;
+            color: #725C2E;
+            padding: 13px;
+            text-align: left;
+        }
+
+        td {
+            padding: 13px;
+            border-bottom: 1px solid #E8E2D5;
+            color: #444444;
+        }
+
+        tbody tr:hover {
+            background: #FCFAF5;
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .actions form {
+            margin: 0;
+        }
+
+        .priority-high {
+            color: #C0392B;
+            font-weight: bold;
+        }
+
+        .priority-medium {
+            color: #A17B24;
+            font-weight: bold;
+        }
+
+        .priority-low {
+            color: #2879A8;
+            font-weight: bold;
+        }
+
+        .status-pending {
+            color: #A17B24;
+            font-weight: bold;
+        }
+
+        .status-completed {
+            color: #27804C;
+            font-weight: bold;
+        }
+
+        .overdue {
+            color: #C0392B;
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+            color: #777777;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+            .topbar > div {
+                display: flex;
+                gap: 8px;
+                flex-wrap: wrap;
+            }
+
+            .section-title {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="topbar">
+        <h1>Payment Follow-up Reminders</h1>
+
+        <div>
+            <a href="{% url 'reminders:add' %}" class="btn add">
+                + Add Reminder
+            </a>
+
+            <a href="/" class="btn back">
+                Dashboard
+            </a>
+        </div>
+    </div>
+
+    <!-- Statistics -->
+
+    <div class="stats">
+
+        <div class="stat">
+            <h3>Total Pending</h3>
+            <p>{{ pending_count }}</p>
+        </div>
+
+        <div class="stat">
+            <h3>Overdue</h3>
+            <p>{{ overdue_count }}</p>
+        </div>
+
+        <div class="stat">
+            <h3>Today's Reminders</h3>
+            <p>{{ today_count }}</p>
+        </div>
+
+        <div class="stat">
+            <h3>Upcoming</h3>
+            <p>{{ upcoming_count }}</p>
+        </div>
+
+        <div class="stat">
+            <h3>Completed</h3>
+            <p>{{ completed_count }}</p>
+        </div>
+
+    </div>
+
+    <!-- Overdue Reminders -->
+
+    <h2 class="section-title">Overdue Reminders</h2>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Customer</th>
+                    <th>Date & Time</th>
+                    <th>Priority</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for reminder in overdue_reminders %}
+                <tr>
+                    <td>
+                        <strong>{{ reminder.title }}</strong>
+                        <br>
+                        <small>{{ reminder.description }}</small>
+                        <br>
+                        <span class="overdue">Overdue</span>
+                    </td>
+
+                    <td>
+                        {% if reminder.customer %}
+                            {{ reminder.customer.name }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+
+                    <td>{{ reminder.reminder_date|date:"d-m-Y h:i A" }}</td>
+
+                    <td>
+                        {% if reminder.priority == 'High' %}
+                            <span class="priority-high">High</span>
+                        {% elif reminder.priority == 'Medium' %}
+                            <span class="priority-medium">Medium</span>
+                        {% else %}
+                            <span class="priority-low">Low</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <div class="actions">
+                            <a href="{% url 'reminders:edit' reminder.pk %}" class="btn edit">Edit</a>
+
+                            <form method="POST" action="{% url 'reminders:complete' reminder.pk %}">
+                                {% csrf_token %}
+                                <button type="submit" class="btn complete">Complete</button>
+                            </form>
+
+                            <form method="POST" action="{% url 'reminders:delete' reminder.pk %}"
+                                  onsubmit="return confirm('Delete this reminder?');">
+                                {% csrf_token %}
+                                <button type="submit" class="btn delete">Delete</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="empty">No overdue reminders.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Today's Reminders -->
+
+    <h2 class="section-title">Today's Reminders</h2>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Customer</th>
+                    <th>Date & Time</th>
+                    <th>Priority</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for reminder in today_reminders %}
+                <tr>
+                    <td>
+                        <strong>{{ reminder.title }}</strong>
+                        <br>
+                        <small>{{ reminder.description }}</small>
+                    </td>
+
+                    <td>
+                        {% if reminder.customer %}
+                            {{ reminder.customer.name }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+
+                    <td>{{ reminder.reminder_date|date:"d-m-Y h:i A" }}</td>
+
+                    <td>
+                        {% if reminder.priority == 'High' %}
+                            <span class="priority-high">High</span>
+                        {% elif reminder.priority == 'Medium' %}
+                            <span class="priority-medium">Medium</span>
+                        {% else %}
+                            <span class="priority-low">Low</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <div class="actions">
+                            <a href="{% url 'reminders:edit' reminder.pk %}" class="btn edit">Edit</a>
+
+                            <form method="POST" action="{% url 'reminders:complete' reminder.pk %}">
+                                {% csrf_token %}
+                                <button type="submit" class="btn complete">Complete</button>
+                            </form>
+
+                            <form method="POST" action="{% url 'reminders:delete' reminder.pk %}"
+                                  onsubmit="return confirm('Delete this reminder?');">
+                                {% csrf_token %}
+                                <button type="submit" class="btn delete">Delete</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="empty">No reminders scheduled for today.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Upcoming Reminders -->
+
+    <h2 class="section-title">Upcoming Reminders</h2>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Customer</th>
+                    <th>Date & Time</th>
+                    <th>Priority</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for reminder in upcoming_reminders %}
+                <tr>
+                    <td>
+                        <strong>{{ reminder.title }}</strong>
+                        <br>
+                        <small>{{ reminder.description }}</small>
+                    </td>
+
+                    <td>
+                        {% if reminder.customer %}
+                            {{ reminder.customer.name }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+
+                    <td>{{ reminder.reminder_date|date:"d-m-Y h:i A" }}</td>
+
+                    <td>
+                        {% if reminder.priority == 'High' %}
+                            <span class="priority-high">High</span>
+                        {% elif reminder.priority == 'Medium' %}
+                            <span class="priority-medium">Medium</span>
+                        {% else %}
+                            <span class="priority-low">Low</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <div class="actions">
+                            <a href="{% url 'reminders:edit' reminder.pk %}" class="btn edit">Edit</a>
+
+                            <form method="POST" action="{% url 'reminders:complete' reminder.pk %}">
+                                {% csrf_token %}
+                                <button type="submit" class="btn complete">Complete</button>
+                            </form>
+
+                            <form method="POST" action="{% url 'reminders:delete' reminder.pk %}"
+                                  onsubmit="return confirm('Delete this reminder?');">
+                                {% csrf_token %}
+                                <button type="submit" class="btn delete">Delete</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="empty">No upcoming reminders.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Completed Reminders -->
+
+    <h2 class="section-title">Completed Reminders</h2>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Customer</th>
+                    <th>Date & Time</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for reminder in reminders %}
+                    {% if reminder.status == 'Completed' %}
+                    <tr>
+                        <td>
+                            <strong>{{ reminder.title }}</strong>
+                            <br>
+                            <small>{{ reminder.description }}</small>
+                        </td>
+
+                        <td>
+                            {% if reminder.customer %}
+                                {{ reminder.customer.name }}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+
+                        <td>{{ reminder.reminder_date|date:"d-m-Y h:i A" }}</td>
+
+                        <td>{{ reminder.priority }}</td>
+
+                        <td>
+                            <span class="status-completed">Completed</span>
+                        </td>
+                    </tr>
+                    {% endif %}
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="empty">No completed reminders.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

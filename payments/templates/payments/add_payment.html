@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAHAKALI CRM | Add Payment</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #F8F6F0;
+            color: #292929;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 30px auto;
+            background: #FFFFFF;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #E8E2D5;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+
+        h1 {
+            color: #292929;
+            margin-bottom: 25px;
+            font-size: 27px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #96783D;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            background: #FFFFFF;
+            border: 1px solid #DDD5C5;
+            border-radius: 7px;
+            color: #292929;
+            font-size: 15px;
+            font-family: Arial, sans-serif;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #C5A45D;
+            box-shadow: 0 0 0 3px rgba(197,164,93,0.12);
+        }
+
+        select option {
+            background: #FFFFFF;
+            color: #292929;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        button, .cancel-btn {
+            display: inline-block;
+            padding: 12px 20px;
+            border: 1px solid transparent;
+            border-radius: 7px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        button {
+            background: #C5A45D;
+            color: #252525;
+            border-color: #C5A45D;
+        }
+
+        button:hover {
+            background: #B18F48;
+        }
+
+        .cancel-btn {
+            background: #252525;
+            color: #E8D9B5;
+            margin-left: 10px;
+        }
+
+        .cancel-btn:hover {
+            background: #3A3A3A;
+        }
+
+        .errorlist {
+            color: #C0392B;
+            margin-top: 5px;
+            padding-left: 20px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .container {
+                margin: 10px auto;
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Add New Payment</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.non_field_errors }}
+
+        {% for field in form %}
+        <div class="form-group">
+
+            <label for="{{ field.id_for_label }}">
+                {{ field.label }}
+            </label>
+
+            {{ field }}
+
+            {% if field.errors %}
+                {{ field.errors }}
+            {% endif %}
+
+        </div>
+        {% endfor %}
+
+        <button type="submit">Save Payment</button>
+
+        <a href="{% url 'payments:list' %}" class="cancel-btn">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+</body>
+</html>

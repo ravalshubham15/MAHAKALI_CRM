@@ -1,0 +1,382 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Stock Management | MAHAKALI CRM</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #F8F6F0;
+            color: #252525;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 7px;
+        }
+
+        .subtitle {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .top-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 11px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .gold {
+            background: #C5A45D;
+            color: white;
+        }
+
+        .dark {
+            background: #252525;
+            color: white;
+        }
+
+        .edit {
+            background: #E8D9B5;
+            color: #5B4518;
+        }
+
+        .delete {
+            background: #FCE8E8;
+            color: #B42318;
+        }
+
+        .btn:hover {
+            opacity: 0.85;
+        }
+
+        .alert-card {
+            background: #FFF1F0;
+            border: 1px solid #F3C5C1;
+            border-left: 5px solid #C0392B;
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin-bottom: 20px;
+            color: #A52A20;
+        }
+
+        .alert-card strong {
+            font-size: 16px;
+        }
+
+        .alert-card p {
+            margin-top: 6px;
+            font-size: 13px;
+        }
+
+        .table-card {
+            background: white;
+            border: 1px solid #E8E2D5;
+            border-radius: 10px;
+            overflow-x: auto;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1100px;
+        }
+
+        th {
+            background: #252525;
+            color: #D6BD82;
+            padding: 15px 12px;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #EEEAE1;
+            font-size: 13px;
+        }
+
+        tr:hover td {
+            background: #FCFAF5;
+        }
+
+        .material-name {
+            font-weight: bold;
+        }
+
+        .actions {
+            display: flex;
+            gap: 7px;
+        }
+
+        .action-btn {
+            padding: 7px 10px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .low-stock {
+            color: #B42318;
+            font-weight: bold;
+        }
+
+        .normal-stock {
+            color: #267A45;
+            font-weight: bold;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .status-low {
+            background: #FCE8E8;
+            color: #B42318;
+        }
+
+        .status-ok {
+            background: #E5F5EA;
+            color: #267A45;
+        }
+
+        .status-disabled {
+            background: #F0EFEA;
+            color: #777;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px;
+            color: #888;
+        }
+
+        @media(max-width: 650px) {
+            body {
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div>
+            <h1>Stock Management</h1>
+            <p class="subtitle">
+                Manage materials, stock quantities and inventory.
+            </p>
+        </div>
+    </div>
+
+    <div class="top-buttons">
+
+        <a href="{% url 'dashboard' %}" class="btn dark">
+            Dashboard
+        </a>
+
+        <a href="{% url 'stock:add_material' %}" class="btn gold">
+            + Add Material
+        </a>
+
+        <a href="{% url 'stock:history' %}" class="btn dark">
+            Stock History
+        </a>
+
+        <a href="{% url 'stock:stock_in' %}" class="btn dark">
+            + Stock In
+        </a>
+
+        <a href="{% url 'stock:stock_out' %}" class="btn dark">
+            - Stock Out
+        </a>
+
+    </div>
+
+    {% if low_stock_count > 0 %}
+
+        <div class="alert-card">
+            <strong>
+                ⚠ Low Stock Alert: {{ low_stock_count }} Material(s)
+            </strong>
+
+            <p>
+                Some materials have reached their minimum stock level.
+                Please check the highlighted materials below.
+            </p>
+        </div>
+
+    {% endif %}
+
+    <div class="table-card">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Material Name</th>
+                    <th>HSN / SAC</th>
+                    <th>Unit</th>
+                    <th>Rate</th>
+                    <th>GST (%)</th>
+                    <th>Opening Stock</th>
+                    <th>Current Stock</th>
+                    <th>Minimum Stock</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for material in materials %}
+
+                <tr>
+
+                    <td class="material-name">
+                        {{ material.name }}
+                    </td>
+
+                    <td>
+                        {{ material.hsn_sac|default:"-" }}
+                    </td>
+
+                    <td>
+                        {{ material.get_unit_display }}
+                    </td>
+
+                    <td>
+                        ₹{{ material.rate }}
+                    </td>
+
+                    <td>
+                        {{ material.gst_rate }}%
+                    </td>
+
+                    <td>
+                        {{ material.opening_stock }}
+                    </td>
+
+                    <td>
+                        {% if material.minimum_stock > 0 and material.current_stock <= material.minimum_stock %}
+                            <span class="low-stock">
+                                {{ material.current_stock }} {{ material.unit }}
+                            </span>
+                        {% else %}
+                            <span class="normal-stock">
+                                {{ material.current_stock }} {{ material.unit }}
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {{ material.minimum_stock }} {{ material.unit }}
+                    </td>
+
+                    <td>
+                        {% if material.minimum_stock == 0 %}
+                            <span class="status status-disabled">
+                                Alert Off
+                            </span>
+                        {% elif material.current_stock <= material.minimum_stock %}
+                            <span class="status status-low">
+                                Low Stock
+                            </span>
+                        {% else %}
+                            <span class="status status-ok">
+                                In Stock
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <div class="actions">
+
+                            <a href="{% url 'stock:edit_material' material.pk %}"
+                               class="action-btn edit">
+                                Edit
+                            </a>
+
+                            <a href="{% url 'stock:delete_material' material.pk %}"
+                               class="action-btn delete">
+                                Delete
+                            </a>
+
+                        </div>
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="10" class="empty">
+                        No materials available.
+                        Click "+ Add Material" to create your first material.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

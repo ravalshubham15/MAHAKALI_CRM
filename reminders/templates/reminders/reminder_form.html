@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reminder Form | MAHAKALI CRM</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            background: #F8F6F0;
+            color: #292929;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: #FFFFFF;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #E8E2D5;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+        }
+
+        h1 {
+            color: #292929;
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            font-weight: bold;
+            color: #8B7138;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            background: #FFFFFF;
+            color: #292929;
+            border: 1px solid #E8E2D5;
+            border-radius: 6px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #C5A45D;
+            box-shadow: 0 0 0 3px rgba(197, 164, 93, 0.12);
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .form-control {
+            width: 100%;
+        }
+
+        .errorlist {
+            color: #C0392B;
+            margin-top: 5px;
+            padding-left: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        button, .back {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .save {
+            background: #C5A45D;
+            color: #FFFFFF;
+        }
+
+        .save:hover {
+            background: #AD8C48;
+        }
+
+        .back {
+            background: #292929;
+            color: white;
+        }
+
+        .back:hover {
+            background: #444444;
+        }
+
+        .help {
+            color: #777777;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>
+        {% if edit_mode %}
+            Edit Reminder
+        {% else %}
+            Add New Reminder
+        {% endif %}
+    </h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.non_field_errors }}
+
+        {% for field in form %}
+
+            <label for="{{ field.id_for_label }}">
+                {{ field.label }}
+            </label>
+
+            {{ field }}
+
+            {% if field.help_text %}
+                <div class="help">{{ field.help_text }}</div>
+            {% endif %}
+
+            {{ field.errors }}
+
+        {% endfor %}
+
+        <div class="buttons">
+
+            <button type="submit" class="save">
+                {% if edit_mode %}
+                    Save Changes
+                {% else %}
+                    Create Reminder
+                {% endif %}
+            </button>
+
+            <a href="{% url 'reminders:list' %}" class="back">
+                Cancel
+            </a>
+
+        </div>
+    </form>
+
+</div>
+
+</body>
+</html>

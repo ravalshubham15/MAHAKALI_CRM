@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ page_title }} | MAHAKALI CRM</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #F8F6F0;
+            color: #252525;
+            min-height: 100vh;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border: 1px solid #E8E2D5;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+
+        h1 {
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #DCD6C9;
+            border-radius: 6px;
+            background: white;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #C5A45D;
+            box-shadow: 0 0 0 2px rgba(197,164,93,0.12);
+        }
+
+        input[readonly] {
+            background: #F1EFE9;
+            color: #777;
+            cursor: not-allowed;
+        }
+
+        .help-text {
+            color: #888;
+            font-size: 12px;
+            margin-top: 6px;
+            line-height: 1.5;
+        }
+
+        .locked-note {
+            background: #FFF5E5;
+            color: #936B20;
+            border: 1px solid #F0D9A8;
+            padding: 11px;
+            border-radius: 6px;
+            font-size: 13px;
+            margin-top: 9px;
+            line-height: 1.5;
+        }
+
+        .error-box {
+            background: #FCE8E8;
+            color: #B42318;
+            border: 1px solid #F5C6C6;
+            padding: 13px;
+            border-radius: 7px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 13px;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            text-align: center;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .save {
+            background: #C5A45D;
+            color: white;
+        }
+
+        .cancel {
+            background: #252525;
+            color: white;
+        }
+
+        .btn:hover {
+            opacity: 0.88;
+        }
+
+        @media(max-width: 500px) {
+            body {
+                padding: 15px 10px;
+            }
+
+            .card {
+                padding: 22px 17px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="card">
+
+        <h1>{{ page_title }}</h1>
+
+        <p class="subtitle">
+            Enter material details for MAHAKALI CRM inventory.
+        </p>
+
+        {% if errors %}
+            <div class="error-box">
+                <strong>Please correct the following errors:</strong>
+                {% for error in errors %}
+                    <div>• {{ error }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="name">Material Name *</label>
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    value="{{ material.name|default:'' }}"
+                    placeholder="Enter material name"
+                    maxlength="200"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="hsn_sac">HSN / SAC Code</label>
+                <input
+                    type="text"
+                    id="hsn_sac"
+                    name="hsn_sac"
+                    value="{{ material.hsn_sac|default:'' }}"
+                    placeholder="Enter HSN / SAC code"
+                    maxlength="50"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="unit">Unit *</label>
+                <select id="unit" name="unit" required>
+                    <option value="KG" {% if not material or material.unit == 'KG' %}selected{% endif %}>Kilogram (KG)</option>
+                    <option value="PCS" {% if material.unit == 'PCS' %}selected{% endif %}>Pieces (PCS)</option>
+                    <option value="NOS" {% if material.unit == 'NOS' %}selected{% endif %}>Numbers (NOS)</option>
+                    <option value="MTR" {% if material.unit == 'MTR' %}selected{% endif %}>Meter (MTR)</option>
+                    <option value="LTR" {% if material.unit == 'LTR' %}selected{% endif %}>Liter (LTR)</option>
+                    <option value="OTHER" {% if material.unit == 'OTHER' %}selected{% endif %}>Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="rate">Rate (₹) *</label>
+                <input
+                    type="number"
+                    id="rate"
+                    name="rate"
+                    value="{{ material.rate|default:'0' }}"
+                    min="0"
+                    step="0.01"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="gst_rate">GST Rate (%) *</label>
+                <select id="gst_rate" name="gst_rate" required>
+                    <option value="0" {% if material and material.gst_rate == 0 %}selected{% endif %}>0%</option>
+                    <option value="5" {% if material and material.gst_rate == 5 %}selected{% endif %}>5%</option>
+                    <option value="12" {% if material and material.gst_rate == 12 %}selected{% endif %}>12%</option>
+                    <option value="18" {% if not material or material.gst_rate == 18 %}selected{% endif %}>18%</option>
+                    <option value="28" {% if material and material.gst_rate == 28 %}selected{% endif %}>28%</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="opening_stock">Opening Stock *</label>
+                <input
+                    type="number"
+                    id="opening_stock"
+                    name="opening_stock"
+                    value="{{ material.opening_stock|default:'0' }}"
+                    min="0"
+                    step="0.001"
+                    {% if opening_stock_locked %}readonly{% else %}required{% endif %}
+                >
+
+                {% if opening_stock_locked %}
+                    <div class="locked-note">
+                        <strong>Opening Stock Locked</strong><br>
+                        Stock movement history already exists.
+                        Opening Stock cannot be changed. Use Stock In
+                        or Stock Out to update inventory.
+                    </div>
+                {% else %}
+                    <p class="help-text">
+                        Initial quantity available before recording
+                        Stock In or Stock Out transactions.
+                    </p>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="minimum_stock">Minimum Stock Level *</label>
+                <input
+                    type="number"
+                    id="minimum_stock"
+                    name="minimum_stock"
+                    value="{{ material.minimum_stock|default:'0' }}"
+                    min="0"
+                    step="0.001"
+                    required
+                >
+
+                <p class="help-text">
+                    Low Stock Alert will appear when current stock
+                    reaches this quantity or falls below it.
+                    Enter 0 to disable the alert.
+                </p>
+            </div>
+
+            <div class="buttons">
+                <a href="{% url 'stock:list' %}" class="btn cancel">
+                    Cancel
+                </a>
+
+                <button type="submit" class="btn save">
+                    {{ button_text }}
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>

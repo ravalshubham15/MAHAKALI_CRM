@@ -1,0 +1,399 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Invoices | MAHAKALI CRM</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            background: #F8F6F0;
+            color: #292929;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            background: #FFFFFF;
+            padding: 28px;
+            border-radius: 12px;
+            border: 1px solid #E8E2D5;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+        }
+
+        h1 {
+            color: #252525;
+            margin: 0;
+            font-size: 27px;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 28px;
+        }
+
+        .top-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 11px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            text-align: center;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .add-btn {
+            background: #C5A45D;
+            color: #252525;
+        }
+
+        .add-btn:hover {
+            background: #B18F48;
+        }
+
+        .back-btn {
+            background: #252525;
+            color: #FFFFFF;
+        }
+
+        .back-btn:hover {
+            background: #444444;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid #E8E2D5;
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 900px;
+        }
+
+        th {
+            background: #252525;
+            color: #E8D9B5;
+            padding: 15px 14px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 15px 14px;
+            border-bottom: 1px solid #E8E2D5;
+            font-size: 14px;
+            color: #292929;
+        }
+
+        tbody tr {
+            background: #FFFFFF;
+            transition: 0.2s;
+        }
+
+        tbody tr:hover {
+            background: #FBF9F4;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .invoice-number {
+            font-weight: bold;
+            color: #A88945;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            background: #F0EBDD;
+            color: #705A2D;
+            white-space: nowrap;
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .actions form {
+            margin: 0;
+        }
+
+        .action-btn {
+            display: inline-block;
+            padding: 9px 12px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+            text-align: center;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .edit-btn {
+            background: #C5A45D;
+            color: #252525;
+        }
+
+        .edit-btn:hover {
+            background: #B18F48;
+        }
+
+        .download-btn {
+            background: #397B59;
+            color: #FFFFFF;
+        }
+
+        .download-btn:hover {
+            background: #2D6548;
+        }
+
+        .whatsapp-btn {
+            background: #25D366;
+            color: #FFFFFF;
+        }
+
+        .whatsapp-btn:hover {
+            background: #1DA851;
+        }
+
+        .no-whatsapp {
+            display: inline-block;
+            padding: 9px 12px;
+            border-radius: 5px;
+            background: #EEEEEE;
+            color: #777777;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .delete-btn {
+            background: #B94040;
+            color: #FFFFFF;
+        }
+
+        .delete-btn:hover {
+            background: #982F2F;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px;
+            color: #777777;
+            font-size: 14px;
+        }
+
+        .empty:hover {
+            background: #FFFFFF;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .container {
+                padding: 16px;
+            }
+
+            .top-bar {
+                align-items: stretch;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+            .top-actions {
+                width: 100%;
+            }
+
+            .top-actions .btn {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="top-bar">
+
+        <h1>GST Invoices</h1>
+
+        <div class="top-actions">
+
+            <a href="{% url 'invoices:add' %}" class="btn add-btn">
+                + Create Invoice
+            </a>
+
+            <a href="/" class="btn back-btn">
+                Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Invoice Number</th>
+                    <th>Customer</th>
+                    <th>Invoice Date</th>
+                    <th>Due Date</th>
+                    <th>Payment Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for invoice in invoices %}
+
+                <tr>
+
+                    <td class="invoice-number">
+                        {{ invoice.invoice_number }}
+                    </td>
+
+                    <td>
+                        {% if invoice.customer %}
+                            {{ invoice.customer.name }}
+                        {% elif invoice.order %}
+                            {{ invoice.order.customer.name }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {{ invoice.invoice_date|date:"d-m-Y" }}
+                    </td>
+
+                    <td>
+                        {% if invoice.due_date %}
+                            {{ invoice.due_date|date:"d-m-Y" }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <span class="status">
+                            {{ invoice.payment_status }}
+                        </span>
+                    </td>
+
+                    <td>
+
+                        <div class="actions">
+
+                            <a href="{% url 'invoices:edit' invoice.pk %}"
+                               class="action-btn edit-btn">
+                                Edit
+                            </a>
+
+                            <a href="{% url 'invoices:download' invoice.pk %}"
+                               class="action-btn download-btn">
+                                Download PDF
+                            </a>
+
+                            {% if invoice.whatsapp_url %}
+
+                                <a href="{{ invoice.whatsapp_url }}"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="action-btn whatsapp-btn">
+                                    WhatsApp
+                                </a>
+
+                            {% else %}
+
+                                <span class="no-whatsapp">
+                                    No WhatsApp
+                                </span>
+
+                            {% endif %}
+
+                            <form method="POST"
+                                  action="{% url 'invoices:delete' invoice.pk %}"
+                                  onsubmit="return confirm('Are you sure you want to delete this invoice?');">
+
+                                {% csrf_token %}
+
+                                <button type="submit"
+                                        class="action-btn delete-btn">
+                                    Delete
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="6" class="empty">
+                        No invoices found. Create your first invoice.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

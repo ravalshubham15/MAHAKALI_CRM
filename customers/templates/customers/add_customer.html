@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MAHAKALI CRM | Add Customer</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            background: #F8F6F0;
+            color: #292929;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #292929;
+            margin-bottom: 25px;
+            font-size: 28px;
+        }
+
+        .form-card {
+            background: #FFFFFF;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #E8E2D5;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 8px;
+            color: #96783D;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 13px;
+            background: #FFFFFF;
+            color: #292929;
+            border: 1px solid #DDD5C5;
+            border-radius: 7px;
+            font-size: 15px;
+            font-family: Arial, sans-serif;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #C5A45D;
+            box-shadow: 0 0 0 3px rgba(197,164,93,0.12);
+        }
+
+        .errorlist {
+            color: #C0392B;
+            font-size: 13px;
+            padding-left: 20px;
+        }
+
+        .helptext {
+            display: block;
+            color: #888;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .submit-btn {
+            margin-top: 25px;
+            padding: 14px 25px;
+            background: #C5A45D;
+            color: #252525;
+            border: 1px solid #C5A45D;
+            border-radius: 7px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 15px;
+            transition: 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: #B18F48;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #96783D;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back:hover {
+            color: #252525;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .form-card {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Add New Customer</h1>
+
+    <div class="form-card">
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            {% for field in form %}
+
+                <label for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                </label>
+
+                {{ field }}
+
+                {{ field.errors }}
+
+                {% if field.help_text %}
+                    <span class="helptext">{{ field.help_text }}</span>
+                {% endif %}
+
+            {% endfor %}
+
+            <button type="submit" class="submit-btn">
+                Save Customer
+            </button>
+
+        </form>
+
+    </div>
+
+    <a href="{% url 'customers:list' %}" class="back">
+        ← Back to Customers
+    </a>
+
+</div>
+
+</body>
+</html>

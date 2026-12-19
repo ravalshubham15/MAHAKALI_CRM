@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Business Reports | MAHAKALI CRM</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            background: #F8F6F0;
+            color: #292929;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #292929;
+            margin: 0 0 8px;
+        }
+
+        .subtitle {
+            color: #777777;
+            font-size: 14px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .actions a {
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 7px;
+            font-weight: bold;
+            display: inline-block;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .excel {
+            background: #238636;
+            color: white;
+        }
+
+        .excel:hover { background: #19692B; }
+
+        .pdf {
+            background: #C0392B;
+            color: white;
+        }
+
+        .pdf:hover { background: #A93226; }
+
+        .back {
+            background: #C5A45D;
+            color: white;
+        }
+
+        .back:hover { background: #AD8C48; }
+
+        .section-title {
+            color: #8B7138;
+            margin: 30px 0 15px;
+            font-size: 21px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: #FFFFFF;
+            border: 1px solid #E8E2D5;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+        }
+
+        .card h3 {
+            color: #777777;
+            font-size: 14px;
+            margin: 0 0 15px;
+        }
+
+        .card h2 {
+            color: #A18443;
+            margin: 0;
+            font-size: 25px;
+            overflow-wrap: anywhere;
+        }
+
+        .table-box {
+            background: #FFFFFF;
+            padding: 20px;
+            border: 1px solid #E8E2D5;
+            border-radius: 12px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th {
+            background: #F1EBDD;
+            color: #725C2E;
+            padding: 13px;
+            text-align: left;
+        }
+
+        td {
+            padding: 13px;
+            border-bottom: 1px solid #E8E2D5;
+            color: #444444;
+        }
+
+        tr:hover td { background: #FCFAF5; }
+
+        .empty {
+            color: #888888;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .category-card {
+            background: #FFFFFF;
+            padding: 18px;
+            border-radius: 10px;
+            border: 1px solid #E8E2D5;
+            border-left: 4px solid #C5A45D;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+        }
+
+        .category-card h3 {
+            margin: 0 0 10px;
+            color: #777777;
+            font-size: 14px;
+        }
+
+        .category-card h2 {
+            color: #A18443;
+            margin: 0;
+            font-size: 22px;
+            overflow-wrap: anywhere;
+        }
+
+        .note {
+            color: #666666;
+            background: #FFFFFF;
+            border: 1px solid #E8E2D5;
+            border-left: 4px solid #C5A45D;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 25px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 15px; }
+
+            .header { align-items: flex-start; }
+
+            .actions { width: 100%; }
+
+            .actions a {
+                flex: 1;
+                text-align: center;
+            }
+
+            .section-title { font-size: 19px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div>
+            <h1>Business Reports</h1>
+            <div class="subtitle">
+                MAHAKALI GRINDING WORKS |
+                Generated: {{ today|date:"d M Y" }}
+            </div>
+        </div>
+
+        <div class="actions">
+            <a href="{% url 'reports:export_excel' %}" class="excel">
+                ↓ Download Excel
+            </a>
+
+            <a href="{% url 'reports:export_pdf' %}" class="pdf">
+                ↓ Download PDF
+            </a>
+
+            <a href="/" class="back">
+                ← Dashboard
+            </a>
+        </div>
+    </div>
+
+    <!-- TODAY'S SALES -->
+
+    <h2 class="section-title">Today's Sales Summary</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Today's Sales</h3>
+            <h2>₹ {{ today_sales|floatformat:2 }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Today's Orders</h3>
+            <h2>{{ today_orders }}</h2>
+        </div>
+
+    </div>
+
+    <!-- OVERALL SUMMARY -->
+
+    <h2 class="section-title">Overall Business Summary</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Sales</h3>
+            <h2>₹ {{ total_sales|floatformat:2 }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Orders</h3>
+            <h2>{{ total_orders }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Payment Collection</h3>
+            <h2>₹ {{ total_collected|floatformat:2 }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Pending Payments</h3>
+            <h2>₹ {{ pending_amount|floatformat:2 }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Expenses</h3>
+            <h2>₹ {{ total_expenses|floatformat:2 }}</h2>
+        </div>
+
+    </div>
+
+    <!-- MONTHLY SUMMARY -->
+
+    <h2 class="section-title">Current Month Summary</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Monthly Sales</h3>
+            <h2>₹ {{ monthly_sales|floatformat:2 }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Monthly Orders</h3>
+            <h2>{{ monthly_orders }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Monthly Collection</h3>
+            <h2>₹ {{ monthly_collection|floatformat:2 }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Monthly Expenses</h3>
+            <h2>₹ {{ monthly_expenses|floatformat:2 }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Collection - Expenses</h3>
+            <h2>₹ {{ profit|floatformat:2 }}</h2>
+        </div>
+
+    </div>
+
+    <!-- CUSTOMER REPORT -->
+
+    <h2 class="section-title">Customer-wise Sales Report</h2>
+
+    <div class="table-box">
+        <table>
+            <thead>
+                <tr>
+                    <th>Customer Name</th>
+                    <th>Mobile</th>
+                    <th>Total Sales</th>
+                    <th>Paid</th>
+                    <th>Balance</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for customer in customer_reports %}
+                <tr>
+                    <td>{{ customer.name }}</td>
+                    <td>{{ customer.mobile }}</td>
+                    <td>₹ {{ customer.sales|floatformat:2 }}</td>
+                    <td>₹ {{ customer.paid|floatformat:2 }}</td>
+                    <td>₹ {{ customer.balance|floatformat:2 }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="empty">
+                        No customer records found.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- EXPENSE CATEGORY REPORT -->
+
+    <h2 class="section-title">Expense Category Report</h2>
+
+    <div class="cards">
+
+        {% for item in expense_categories %}
+        <div class="category-card">
+            <h3>{{ item.category }}</h3>
+            <h2>₹ {{ item.total|floatformat:2 }}</h2>
+        </div>
+        {% empty %}
+        <div class="card">
+            <h3 class="empty">No expense records found.</h3>
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <div class="note">
+        <strong>Note:</strong>
+        Collection - Expenses represents a basic cash-flow summary.
+        It is not the final accounting profit.
+        Sales figures are calculated from Orders.
+    </div>
+
+</div>
+
+</body>
+</html>

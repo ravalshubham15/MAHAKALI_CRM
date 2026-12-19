@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MAHAKALI CRM | Add Expense</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #F8F6F0;
+            color: #292929;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #292929;
+            margin-bottom: 25px;
+        }
+
+        .form-box {
+            background: #FFFFFF;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #E8E2D5;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+        }
+
+        form p {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #8B7138;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #E8E2D5;
+            border-radius: 6px;
+            background: #FFFFFF;
+            color: #292929;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #C5A45D;
+            box-shadow: 0 0 0 3px rgba(197, 164, 93, 0.12);
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .btn {
+            background: #C5A45D;
+            color: #FFFFFF;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #AD8C48;
+        }
+
+        .cancel {
+            color: #8B7138;
+            text-decoration: none;
+            margin-left: 15px;
+            font-weight: bold;
+        }
+
+        .cancel:hover {
+            text-decoration: underline;
+        }
+
+        .errorlist {
+            color: #C0392B;
+            margin-top: 5px;
+            padding-left: 20px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #8B7138;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back:hover {
+            color: #292929;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .form-box {
+                padding: 20px;
+            }
+
+            .cancel {
+                display: inline-block;
+                margin: 15px 0 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="{% url 'expenses:list' %}" class="back">← Back to Expenses</a>
+
+    <h1>Add New Expense</h1>
+
+    <div class="form-box">
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="btn">Save Expense</button>
+
+            <a href="{% url 'expenses:list' %}" class="cancel">Cancel</a>
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>
