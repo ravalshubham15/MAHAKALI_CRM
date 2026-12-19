@@ -9,7 +9,7 @@
 
 <br/>
 
-*A smarter way to manage business operations.*
+* A smarter way to manage business operations. *
 
 <br/>
 
@@ -17,8 +17,6 @@
 ![Django](https://img.shields.io/badge/Django-6.1-20232A?style=for-the-badge&logo=django&logoColor=E8C878)
 ![SQLite](https://img.shields.io/badge/Database-SQLite-20232A?style=for-the-badge&logo=sqlite&logoColor=E8C878)
 ![Status](https://img.shields.io/badge/Status-Completed-20232A?style=for-the-badge&logoColor=E8C878)
-
-<br/>
 
 </div>
 
@@ -41,6 +39,7 @@ Designed with a clean and elegant interface, the application focuses on simplici
 <td width="50%">
 
 ### 👥 Customer & Orders
+
 - Customer Management
 - Order Management
 - Customer Records
@@ -50,6 +49,7 @@ Designed with a clean and elegant interface, the application focuses on simplici
 <td width="50%">
 
 ### 💳 Payments & Finance
+
 - Payment Tracking
 - Outstanding Payments
 - Expense Management
@@ -61,6 +61,7 @@ Designed with a clean and elegant interface, the application focuses on simplici
 <td width="50%">
 
 ### 📦 Inventory Management
+
 - Material Management
 - Stock Inward & Outward
 - Stock Movement History
@@ -71,6 +72,7 @@ Designed with a clean and elegant interface, the application focuses on simplici
 <td width="50%">
 
 ### 📄 Invoices & Reports
+
 - GST Invoice Generation
 - PDF Invoice Download
 - Daily & Monthly Sales Reports
@@ -83,7 +85,8 @@ Designed with a clean and elegant interface, the application focuses on simplici
 <td width="50%">
 
 ### ⚙️ Administration
-- Secure Admin Login
+
+- Admin Login
 - Profile Management
 - Password Management
 - Database Backup
@@ -92,6 +95,7 @@ Designed with a clean and elegant interface, the application focuses on simplici
 <td width="50%">
 
 ### 📱 Communication
+
 - WhatsApp Invoice Message Sharing
 - Customer Payment Follow-ups
 
@@ -249,7 +253,9 @@ Potential future enhancements:
 
 <div align="center">
 
-## ✦ MAHAKALI GRINDING WORKS ✦
+<br/>
+
+### ✦ MAHAKALI GRINDING WORKS ✦
 
 **MAHAKALI CRM**
 
@@ -261,6 +267,16 @@ Potential future enhancements:
 
 <br/>
 
-<sub>Designed & Developed with dedication.</sub>
+---
+
+<sub>DESIGNED & DEVELOPED BY</sub>
+
+# <i>Raval Shubham.</i>
+
+<sub>CRAFTING DIGITAL SOLUTIONS</sub>
+
+<br/>
+
+<sub>Crafted with dedication & attention to detail.</sub>
 
 </div>
