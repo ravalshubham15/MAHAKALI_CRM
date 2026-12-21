@@ -1,9 +1,13 @@
 
 from decimal import Decimal
+import re
+from urllib.parse import quote
 
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
+from django.contrib import messages
 from django.db.models import Q, Sum
+from django.db.models.deletion import ProtectedError
 
 from .models import Payment
 from .forms import PaymentForm
@@ -12,6 +16,7 @@ from customers.models import Customer
 
 @login_required
 def payment_list(request):
+
     search = request.GET.get('search', '')
 
     payments = Payment.objects.select_related('customer').all()
@@ -35,11 +40,13 @@ def payment_list(request):
 
 @login_required
 def add_payment(request):
+
     if request.method == 'POST':
         form = PaymentForm(request.POST)
 
         if form.is_valid():
             form.save()
+            messages.success(request, 'Payment added successfully.')
             return redirect('payments:list')
 
     else:
@@ -49,12 +56,66 @@ def add_payment(request):
         'form': form,
     })
 
+@login_required
+def edit_payment(request, pk):
+
+    payment = get_object_or_404(Payment, pk=pk)
+
+    if request.method == 'POST':
+        form = PaymentForm(request.POST, instance=payment)
+
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Payment updated successfully.')
+
+            if request.GET.get('next') == 'outstanding':
+                return redirect('payments:outstanding')
+
+            return redirect('payments:list')
+
+    else:
+        form = PaymentForm(instance=payment)
+
+    return render(request, 'payments/add_payment.html', {
+        'form': form,
+        'title': 'Edit Payment',
+    })
+
+
+@login_required
+def delete_payment(request, pk):
+
+    payment = get_object_or_404(Payment, pk=pk)
+
+    if request.method == 'POST':
+
+        try:
+            payment.delete()
+
+            messages.success(
+                request,
+                'Payment deleted successfully.'
+            )
+
+        except ProtectedError:
+
+            messages.error(
+                request,
+                'This payment cannot be deleted because other records depend on it.'
+            )
+
+        if request.GET.get('next') == 'outstanding':
+            return redirect('payments:outstanding')
+
+        return redirect('payments:list')
+
+    return render(request, 'payments/confirm_delete.html', {
+        'payment': payment,
+    })
 
 
 @login_required
 def outstanding_report(request):
-    import re
-    from urllib.parse import quote
 
     search = request.GET.get('search', '').strip()
 
@@ -73,14 +134,17 @@ def outstanding_report(request):
     total_outstanding = Decimal('0')
 
     for customer in customers:
+
         balance = customer.closing_balance
 
         if balance > 0:
+
             phone = customer.whatsapp or customer.mobile or ''
             phone = re.sub(r'\D', '', phone)
 
             if len(phone) == 10:
                 phone = '91' + phone
+
             elif phone.startswith('0') and len(phone) == 11:
                 phone = '91' + phone[1:]
 

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -21,7 +20,7 @@
         }
 
         .container {
-            max-width: 1250px;
+            max-width: 1450px;
             margin: auto;
         }
 
@@ -52,22 +51,46 @@
 
         .btn {
             display: inline-block;
-            padding: 11px 18px;
+            padding: 11px 16px;
             background: #C5A45D;
-            color: white;
+            color: #252525;
             text-decoration: none;
             border-radius: 7px;
             font-weight: bold;
             border: none;
             cursor: pointer;
+            font-size: 12px;
+        }
+
+        .btn:hover {
+            background: #B18F48;
         }
 
         .btn-dark {
             background: #252525;
+            color: #E8D9B5;
+        }
+
+        .btn-dark:hover {
+            background: #3A3A3A;
+        }
+
+        .btn-edit {
+            background: #E8D9B5;
+            color: #252525;
+        }
+
+        .btn-delete {
+            background: #B83B32;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background: #922D26;
         }
 
         .summary {
-            background: white;
+            background: #FFFFFF;
             border: 1px solid #E8E2D5;
             border-left: 5px solid #C5A45D;
             padding: 25px;
@@ -93,7 +116,7 @@
         }
 
         .search-box {
-            background: white;
+            background: #FFFFFF;
             border: 1px solid #E8E2D5;
             padding: 18px;
             border-radius: 10px;
@@ -107,13 +130,18 @@
             flex: 1;
             min-width: 200px;
             padding: 12px;
-            border: 1px solid #ddd;
+            border: 1px solid #DDD5C5;
             border-radius: 6px;
             font-size: 14px;
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: #C5A45D;
         }
 
         .table-container {
-            background: white;
+            background: #FFFFFF;
             border: 1px solid #E8E2D5;
             border-radius: 10px;
             overflow-x: auto;
@@ -122,64 +150,141 @@
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 850px;
+            min-width: 1250px;
         }
 
         th, td {
-            padding: 16px;
+            padding: 15px;
             text-align: left;
-            border-bottom: 1px solid #eee;
+            border-bottom: 1px solid #EEEAE1;
+            vertical-align: middle;
         }
 
         th {
             background: #252525;
-            color: white;
-            font-size: 13px;
+            color: #E8D9B5;
+            font-size: 11px;
+            white-space: nowrap;
         }
 
         td {
-            font-size: 14px;
+            font-size: 13px;
+        }
+
+        tbody tr:hover td {
+            background: #FCFAF5;
         }
 
         .amount {
             color: #B45309;
             font-weight: bold;
+            white-space: nowrap;
         }
 
         .whatsapp-btn {
             display: inline-block;
             background: #218C55;
-            color: white;
-            padding: 10px 14px;
+            color: #FFFFFF;
+            padding: 10px 12px;
             text-decoration: none;
             border-radius: 6px;
             font-weight: bold;
-            font-size: 13px;
+            font-size: 11px;
             white-space: nowrap;
         }
 
-        .whatsapp-btn:hover {
-            background: #176B40;
+        .history-btn {
+            display: inline-block;
+            background: #252525;
+            color: #E8D9B5;
+            padding: 10px 12px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .action-buttons .btn {
+            padding: 8px 10px;
+            font-size: 11px;
+        }
+
+        .payment-item {
+            padding: 10px 0;
+            border-bottom: 1px dashed #E5DED0;
+        }
+
+        .payment-item:last-child {
+            border-bottom: none;
+        }
+
+        .payment-info {
+            line-height: 1.7;
+            margin-bottom: 7px;
+        }
+
+        .no-payments {
+            color: #999;
+            font-size: 12px;
         }
 
         .no-whatsapp {
-            color: #999;
+            color: #999999;
             font-size: 12px;
         }
 
         .empty {
             text-align: center;
             padding: 40px;
-            color: #777;
+            color: #777777;
         }
 
-        @media(max-width: 600px) {
+        .message {
+            padding: 13px 16px;
+            margin-bottom: 15px;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .message.success {
+            background: #E5F3E8;
+            color: #256B38;
+            border: 1px solid #B9DCC1;
+        }
+
+        .message.error,
+        .message.warning {
+            background: #FCE8E6;
+            color: #9B3028;
+            border: 1px solid #EBC5C1;
+        }
+
+        @media (max-width: 600px) {
             body {
                 padding: 15px;
             }
 
             h1 {
                 font-size: 23px;
+            }
+
+            .header {
+                align-items: flex-start;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .search-box input {
+                width: 100%;
             }
         }
     </style>
@@ -190,14 +295,17 @@
 <div class="container">
 
     <div class="header">
+
         <div>
             <h1>Outstanding Payments</h1>
+
             <div class="subtitle">
                 Customer-wise pending payment report
             </div>
         </div>
 
         <div class="buttons">
+
             <a href="{% url 'dashboard' %}" class="btn btn-dark">
                 Dashboard
             </a>
@@ -205,10 +313,21 @@
             <a href="{% url 'payments:list' %}" class="btn">
                 Payments
             </a>
+
         </div>
+
     </div>
 
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message {{ message.tags }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
     <div class="summary">
+
         <div class="summary-label">
             Total Outstanding Amount
         </div>
@@ -218,8 +337,11 @@
         </div>
 
         <div class="summary-count">
-            {{ customer_count }} customers have pending balances
+            {{ customer_count }}
+            customer{{ customer_count|pluralize }}
+            have pending balances
         </div>
+
     </div>
 
     <form method="GET" class="search-box">
@@ -248,10 +370,12 @@
             <thead>
                 <tr>
                     <th>NO.</th>
-                    <th>CUSTOMER NAME</th>
-                    <th>MOBILE</th>
+                    <th>CUSTOMER DETAILS</th>
                     <th>OUTSTANDING AMOUNT</th>
                     <th>WHATSAPP REMINDER</th>
+                    <th>PAYMENT HISTORY</th>
+                    <th>EDIT CUSTOMER</th>
+                    <th>PAYMENT ACTIONS</th>
                 </tr>
             </thead>
 
@@ -261,19 +385,22 @@
 
                 <tr>
 
-                    <td>{{ forloop.counter }}</td>
+                    <td>
+                        {{ forloop.counter }}
+                    </td>
 
                     <td>
                         <strong>{{ item.customer.name }}</strong>
+                        <br><br>
+                        {{ item.customer.mobile }}
                     </td>
-
-                    <td>{{ item.customer.mobile }}</td>
 
                     <td class="amount">
                         ₹{{ item.balance|floatformat:2 }}
                     </td>
 
                     <td>
+
                         {% if item.reminder_url %}
 
                             <a
@@ -292,6 +419,91 @@
                             </span>
 
                         {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        <a
+                            href="{% url 'payments:list' %}?search={{ item.customer.name|urlencode }}"
+                            class="history-btn"
+                        >
+                            View Payments
+                        </a>
+
+                    </td>
+
+                    <td>
+
+                        <a
+                            href="{% url 'customers:edit' item.customer.pk %}"
+                            class="btn btn-edit"
+                        >
+                            Edit Customer
+                        </a>
+
+                    </td>
+
+                    <td>
+
+                        {% for payment in item.customer.payments.all %}
+
+                            <div class="payment-item">
+
+                                <div class="payment-info">
+
+                                    <strong>
+                                        ₹{{ payment.amount|floatformat:2 }}
+                                    </strong>
+
+                                    <br>
+
+                                    {{ payment.payment_date|date:"d-m-Y" }}
+
+                                    <br>
+
+                                    {{ payment.payment_method }}
+
+                                </div>
+
+                                <div class="action-buttons">
+
+                                    <a
+                                        href="{% url 'payments:edit' payment.pk %}?next=outstanding"
+                                        class="btn btn-edit"
+                                    >
+                                        Edit
+                                    </a>
+
+                                    <form
+                                        method="POST"
+                                        action="{% url 'payments:delete' payment.pk %}?next=outstanding"
+                                        onsubmit="return confirm('Are you sure you want to delete this payment?');"
+                                    >
+
+                                        {% csrf_token %}
+
+                                        <button
+                                            type="submit"
+                                            class="btn btn-delete"
+                                        >
+                                            Delete
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </div>
+
+                        {% empty %}
+
+                            <span class="no-payments">
+                                No payments recorded
+                            </span>
+
+                        {% endfor %}
+
                     </td>
 
                 </tr>
@@ -299,7 +511,7 @@
                 {% empty %}
 
                 <tr>
-                    <td colspan="5" class="empty">
+                    <td colspan="7" class="empty">
                         No outstanding payments found.
                     </td>
                 </tr>

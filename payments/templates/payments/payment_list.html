@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -125,7 +124,7 @@
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 850px;
+            min-width: 1000px;
         }
 
         th, td {
@@ -158,6 +157,65 @@
             text-align: center;
             color: #888;
             padding: 30px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .edit-btn {
+            display: inline-block;
+            background: #252525;
+            color: #E8D9B5;
+            padding: 8px 13px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .edit-btn:hover {
+            background: #444;
+        }
+
+        .delete-btn {
+            background: #B7473F;
+            color: #FFFFFF;
+            padding: 8px 13px;
+            border: none;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .delete-btn:hover {
+            background: #96362F;
+        }
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .message {
+            padding: 13px 16px;
+            border-radius: 7px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .message.success {
+            background: #E8F5E9;
+            color: #256029;
+            border: 1px solid #B8DDBB;
+        }
+
+        .message.error,
+        .message.warning {
+            background: #FFF0E8;
+            color: #9A3D20;
+            border: 1px solid #EBC6B5;
         }
 
         @media (max-width: 768px) {
@@ -201,6 +259,16 @@
         ← Back to Dashboard
     </a>
 
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+        <div class="message {{ message.tags }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
     <div class="summary">
         <h3>Total Payments Received</h3>
         <h2>₹{{ total_received|floatformat:2 }}</h2>
@@ -235,6 +303,7 @@
                     <th>Payment Date</th>
                     <th>Payment Method</th>
                     <th>Transaction Reference</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
 
@@ -244,16 +313,55 @@
 
                 <tr>
                     <td><strong>{{ payment.customer.name }}</strong></td>
-                    <td class="amount">₹{{ payment.amount|floatformat:2 }}</td>
-                    <td>{{ payment.payment_date|date:"d-m-Y" }}</td>
+
+                    <td class="amount">
+                        ₹{{ payment.amount|floatformat:2 }}
+                    </td>
+
+                    <td>
+                        {{ payment.payment_date|date:"d-m-Y" }}
+                    </td>
+
                     <td>{{ payment.payment_method }}</td>
-                    <td>{{ payment.transaction_reference|default:"-" }}</td>
+
+                    <td>
+                        {{ payment.transaction_reference|default:"-" }}
+                    </td>
+
+                    <td>
+                        <div class="action-buttons">
+
+                            <a
+                                href="{% url 'payments:edit' payment.pk %}"
+                                class="edit-btn"
+                            >
+                                Edit
+                            </a>
+
+                            <form
+                                method="POST"
+                                action="{% url 'payments:delete' payment.pk %}"
+                                onsubmit="return confirm('Are you sure you want to delete this payment? This will also change the customer outstanding balance.');"
+                            >
+                                {% csrf_token %}
+
+                                <button
+                                    type="submit"
+                                    class="delete-btn"
+                                >
+                                    Delete
+                                </button>
+
+                            </form>
+
+                        </div>
+                    </td>
                 </tr>
 
                 {% empty %}
 
                 <tr>
-                    <td colspan="5" class="empty">
+                    <td colspan="6" class="empty">
                         No payment records found.
                     </td>
                 </tr>

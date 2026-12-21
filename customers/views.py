@@ -1,18 +1,18 @@
-
-from django.shortcuts import render, redirect
+from django.contrib import messages
+from django.db.models.deletion import ProtectedError
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q
 
-from .models import Customer,Order
-from .forms import CustomerForm,OrderForm
+from .models import Customer, Order
+from .forms import CustomerForm, OrderForm
 
 
 @login_required
 def customer_list(request):
-
     search = request.GET.get('search', '')
 
-    customers = Customer.objects.all()
+    customers = Customer.objects.prefetch_related('orders').all()
 
     if search:
         customers = customers.filter(
@@ -29,14 +29,13 @@ def customer_list(request):
 
 @login_required
 def add_customer(request):
-
     if request.method == 'POST':
         form = CustomerForm(request.POST)
 
         if form.is_valid():
             form.save()
+            messages.success(request, 'Customer added successfully.')
             return redirect('customers:list')
-
     else:
         form = CustomerForm()
 
@@ -46,13 +45,55 @@ def add_customer(request):
     })
 
 
+@login_required
+def edit_customer(request, pk):
+    customer = get_object_or_404(Customer, pk=pk)
+
+    if request.method == 'POST':
+        form = CustomerForm(request.POST, instance=customer)
+
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Customer updated successfully.')
+            return redirect('customers:list')
+    else:
+        form = CustomerForm(instance=customer)
+
+    return render(request, 'customers/add_customer.html', {
+        'form': form,
+        'title': 'Edit Customer',
+    })
+
+
+@login_required
+def delete_customer(request, pk):
+    customer = get_object_or_404(Customer, pk=pk)
+
+    if request.method == 'POST':
+        try:
+            customer.delete()
+            messages.success(request, 'Customer deleted successfully.')
+
+        except ProtectedError:
+            messages.error(
+                request,
+                'This customer cannot be deleted because Orders or Invoices are linked to this customer.'
+            )
+
+        return redirect('customers:list')
+
+    return render(request, 'customers/confirm_delete.html', {
+        'customer': customer,
+    })
+
 
 @login_required
 def order_list(request):
     import re
     from urllib.parse import quote
 
-    search = request.GET.get('search', '')
+    search = request.GET.get('search', '').strip()
+
     orders = Order.objects.select_related('customer').all()
 
     if search:
@@ -63,8 +104,8 @@ def order_list(request):
 
     for order in orders:
         customer = order.customer
-        phone = customer.whatsapp or customer.mobile or ''
 
+        phone = customer.whatsapp or customer.mobile or ''
         phone = re.sub(r'\D', '', phone)
 
         if len(phone) == 10:
@@ -75,7 +116,7 @@ def order_list(request):
         order.whatsapp_messages = []
 
         if phone:
-            messages = [
+            whatsapp_texts = [
                 (
                     'Order Confirmation',
                     f"Dear {customer.name},\n\n"
@@ -114,7 +155,7 @@ def order_list(request):
                     'label': label,
                     'url': f"https://wa.me/{phone}?text={quote(message)}"
                 }
-                for label, message in messages
+                for label, message in whatsapp_texts
             ]
 
     return render(request, 'customers/order_list.html', {
@@ -127,12 +168,55 @@ def order_list(request):
 def add_order(request):
     if request.method == 'POST':
         form = OrderForm(request.POST)
+
         if form.is_valid():
             form.save()
+            messages.success(request, 'Order added successfully.')
             return redirect('customers:orders')
     else:
         form = OrderForm()
 
     return render(request, 'customers/add_order.html', {
         'form': form,
+        'title': 'Add New Order',
     })
+
+
+@login_required
+def edit_order(request, pk):
+    order = get_object_or_404(Order, pk=pk)
+
+    if request.method == 'POST':
+        form = OrderForm(request.POST, instance=order)
+
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Order updated successfully.')
+            return redirect('customers:orders')
+    else:
+        form = OrderForm(instance=order)
+
+    return render(request, 'customers/add_order.html', {
+        'form': form,
+        'title': 'Edit Order',
+    })
+
+
+@login_required
+def delete_order(request, pk):
+    order = get_object_or_404(Order, pk=pk)
+
+    if request.method != 'POST':
+        return redirect('customers:orders')
+
+    try:
+        order.delete()
+        messages.success(request, 'Order deleted successfully.')
+
+    except ProtectedError:
+        messages.error(
+            request,
+            'This order cannot be deleted because it is linked to protected records such as an invoice.'
+        )
+
+    return redirect('customers:orders')
