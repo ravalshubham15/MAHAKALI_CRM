@@ -151,7 +151,6 @@ def pdf_link_callback(uri, rel):
 # INVOICE VIEWS
 # =====================================
 
-
 @login_required
 def invoice_list(request):
 
@@ -184,30 +183,7 @@ def invoice_list(request):
                 phone = '91' + phone[1:]
 
             if phone:
-
-                message = (
-                    f"Dear {customer.name},\n\n"
-                    f"Please find your invoice details below:\n\n"
-                    f"Invoice Number: {invoice.invoice_number}\n"
-                    f"Invoice Date: {invoice.invoice_date.strftime('%d-%m-%Y')}\n"
-                    f"Total Amount: Rs. {invoice.total_amount:.2f}\n"
-                    f"Payment Status: {invoice.payment_status}\n"
-                )
-
-                if invoice.due_date:
-                    message += (
-                        f"Due Date: "
-                        f"{invoice.due_date.strftime('%d-%m-%Y')}\n"
-                    )
-
-                message += (
-                    "\nThank you for your business.\n"
-                    "MAHAKALI GRINDING WORKS"
-                )
-
-                invoice.whatsapp_url = (
-                    f"https://wa.me/{phone}?text={quote(message)}"
-                )
+                invoice.whatsapp_url = f"https://wa.me/{phone}"
 
     return render(request, 'invoices/invoice_list.html', {
         'invoices': invoices,

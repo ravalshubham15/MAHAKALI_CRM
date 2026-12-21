@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Outstanding Payments | MAHAKALI CRM</title>
 
     <style>
@@ -20,7 +21,7 @@
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1250px;
             margin: auto;
         }
 
@@ -121,7 +122,7 @@
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 650px;
+            min-width: 850px;
         }
 
         th, td {
@@ -143,6 +144,27 @@
         .amount {
             color: #B45309;
             font-weight: bold;
+        }
+
+        .whatsapp-btn {
+            display: inline-block;
+            background: #218C55;
+            color: white;
+            padding: 10px 14px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .whatsapp-btn:hover {
+            background: #176B40;
+        }
+
+        .no-whatsapp {
+            color: #999;
+            font-size: 12px;
         }
 
         .empty {
@@ -201,6 +223,7 @@
     </div>
 
     <form method="GET" class="search-box">
+
         <input
             type="text"
             name="search"
@@ -215,17 +238,20 @@
         <a href="{% url 'payments:outstanding' %}" class="btn btn-dark">
             Reset
         </a>
+
     </form>
 
     <div class="table-container">
 
         <table>
+
             <thead>
                 <tr>
                     <th>NO.</th>
                     <th>CUSTOMER NAME</th>
                     <th>MOBILE</th>
                     <th>OUTSTANDING AMOUNT</th>
+                    <th>WHATSAPP REMINDER</th>
                 </tr>
             </thead>
 
@@ -234,6 +260,7 @@
                 {% for item in outstanding_customers %}
 
                 <tr>
+
                     <td>{{ forloop.counter }}</td>
 
                     <td>
@@ -245,12 +272,34 @@
                     <td class="amount">
                         ₹{{ item.balance|floatformat:2 }}
                     </td>
+
+                    <td>
+                        {% if item.reminder_url %}
+
+                            <a
+                                href="{{ item.reminder_url }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="whatsapp-btn"
+                            >
+                                WhatsApp Reminder
+                            </a>
+
+                        {% else %}
+
+                            <span class="no-whatsapp">
+                                No WhatsApp Number
+                            </span>
+
+                        {% endif %}
+                    </td>
+
                 </tr>
 
                 {% empty %}
 
                 <tr>
-                    <td colspan="4" class="empty">
+                    <td colspan="5" class="empty">
                         No outstanding payments found.
                     </td>
                 </tr>
@@ -258,6 +307,7 @@
                 {% endfor %}
 
             </tbody>
+
         </table>
 
     </div>

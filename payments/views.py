@@ -50,8 +50,12 @@ def add_payment(request):
     })
 
 
+
 @login_required
 def outstanding_report(request):
+    import re
+    from urllib.parse import quote
+
     search = request.GET.get('search', '').strip()
 
     customers = Customer.objects.prefetch_related(
@@ -72,9 +76,34 @@ def outstanding_report(request):
         balance = customer.closing_balance
 
         if balance > 0:
+            phone = customer.whatsapp or customer.mobile or ''
+            phone = re.sub(r'\D', '', phone)
+
+            if len(phone) == 10:
+                phone = '91' + phone
+            elif phone.startswith('0') and len(phone) == 11:
+                phone = '91' + phone[1:]
+
+            message = (
+                f"Dear {customer.name},\n\n"
+                f"This is a friendly reminder regarding your "
+                f"outstanding payment of Rs. {balance:,.2f} "
+                f"at MAHAKALI GRINDING WORKS.\n\n"
+                "Kindly arrange the payment at your earliest convenience.\n\n"
+                "Thank you."
+            )
+
+            reminder_url = ''
+
+            if phone:
+                reminder_url = (
+                    f"https://wa.me/{phone}?text={quote(message)}"
+                )
+
             outstanding_customers.append({
                 'customer': customer,
                 'balance': balance,
+                'reminder_url': reminder_url,
             })
 
             total_outstanding += balance

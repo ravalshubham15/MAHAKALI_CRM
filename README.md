@@ -1,144 +1,158 @@
 
+
 <div align="center">
 
-# ✦ MAHAKALI CRM ✦
+# MAHAKALI CRM
 
 ### BUSINESS MANAGEMENT SYSTEM
 
 **MAHAKALI GRINDING WORKS**
 
-<br/>
-
-* A smarter way to manage business operations. *
+*Streamlining Business Operations Through Technology.*
 
 <br/>
 
-![Python](https://img.shields.io/badge/Python-3.12-20232A?style=for-the-badge&logo=python&logoColor=E8C878)
-![Django](https://img.shields.io/badge/Django-6.1-20232A?style=for-the-badge&logo=django&logoColor=E8C878)
-![SQLite](https://img.shields.io/badge/Database-SQLite-20232A?style=for-the-badge&logo=sqlite&logoColor=E8C878)
-![Status](https://img.shields.io/badge/Status-Completed-20232A?style=for-the-badge&logoColor=E8C878)
+![Python](https://img.shields.io/badge/PYTHON-3.12-242424?style=for-the-badge&logo=python&logoColor=D6B45E)
+![Django](https://img.shields.io/badge/DJANGO-6.1-242424?style=for-the-badge&logo=django&logoColor=D6B45E)
+![SQLite](https://img.shields.io/badge/DATABASE-SQLITE-242424?style=for-the-badge&logo=sqlite&logoColor=D6B45E)
+![Status](https://img.shields.io/badge/PROJECT-COMPLETED-242424?style=for-the-badge&logoColor=D6B45E)
+
+<br/>
+
+[PROJECT REPOSITORY](https://github.com/ravalshubham15/MAHAKALI_CRM)
 
 </div>
 
 ---
 
-## ◈ Overview
+## 01. PROJECT OVERVIEW
 
-**MAHAKALI CRM** is a web-based Business Management System developed for **MAHAKALI GRINDING WORKS**.
+**MAHAKALI CRM** is a centralized web-based Business Management System developed for **MAHAKALI GRINDING WORKS**.
 
-Built using Python and Django, this system brings essential business operations into one centralized platform — helping manage customers, orders, payments, invoices, inventory, expenses and business reports efficiently.
+Designed and developed using Python and Django, the platform brings essential business operations together in one organized system.
 
-Designed with a clean and elegant interface, the application focuses on simplicity, organization and practical business management.
+It simplifies customer management, order processing, payment tracking, GST invoicing, inventory control, expense management and business reporting.
+
+The application combines practical business functionality with an elegant and user-friendly interface.
 
 ---
 
-## ◈ Key Features
+## 02. CORE FEATURES
 
-<table>
-<tr>
-<td width="50%">
+### CUSTOMER & ORDER MANAGEMENT
 
-### 👥 Customer & Orders
-
-- Customer Management
-- Order Management
-- Customer Records
+- Customer Registration and Management
+- Centralized Customer Records
+- Order Creation and Management
 - Order Status Tracking
+- Material and Quantity Management
+- Order-wise Quick WhatsApp Messages
+- Ready-made Order Communication Templates
 
-</td>
-<td width="50%">
+### FINANCIAL MANAGEMENT
 
-### 💳 Payments & Finance
-
-- Payment Tracking
-- Outstanding Payments
+- Payment Recording and Tracking
+- Customer-wise Payment History
+- Outstanding Payment Reports
+- Customer Balance Calculation
+- WhatsApp Payment Reminders
 - Expense Management
-- Payment Follow-up Reminders
+- Payment Follow-up Support
 
-</td>
-</tr>
-<tr>
-<td width="50%">
-
-### 📦 Inventory Management
+### INVENTORY MANAGEMENT
 
 - Material Management
-- Stock Inward & Outward
+- Stock Inward and Outward
 - Stock Movement History
 - Opening Stock Management
 - Low Stock Alerts
 
-</td>
-<td width="50%">
-
-### 📄 Invoices & Reports
+### INVOICE & BUSINESS REPORTING
 
 - GST Invoice Generation
+- Professional Invoice PDF Layout
 - PDF Invoice Download
-- Daily & Monthly Sales Reports
-- Excel & PDF Exports
-- Business Reports
+- Customer and Shipping Information
+- Daily Sales Reports
+- Monthly Sales Reports
+- Excel and PDF Report Exports
+- Business Performance Reports
 
-</td>
-</tr>
-<tr>
-<td width="50%">
+### WHATSAPP COMMUNICATION
 
-### ⚙️ Administration
+- Quick Order Confirmation Messages
+- Order In Progress Notifications
+- Order Completion Messages
+- Order Delivery Messages
+- Customer Payment Reminders
+- WhatsApp Invoice Message Sharing
 
-- Admin Login
+*WhatsApp messages open with pre-filled content. The administrator manually reviews and sends messages. PDF attachments must also be attached manually. No WhatsApp Business API integration is currently implemented.*
+
+### ADMINISTRATION & SECURITY
+
+- Secure Administrator Login
 - Profile Management
 - Password Management
-- Database Backup
-
-</td>
-<td width="50%">
-
-### 📱 Communication
-
-- WhatsApp Invoice Message Sharing
-- Customer Payment Follow-ups
-
-</td>
-</tr>
-</table>
+- Database Backup Utility
+- Environment Variable Configuration
 
 ---
 
-## ◈ Technology Stack
+## 03. TECHNOLOGY STACK
 
-| Technology | Purpose |
-|:--|:--|
-| Python | Backend Programming |
-| Django | Web Framework |
-| HTML5 | Page Structure |
-| CSS3 | Styling & Interface |
-| SQLite | Database |
+| Technology | Implementation |
+|:---|:---|
+| Python 3.12 | Backend Programming |
+| Django 6.1 | Web Application Framework |
+| HTML5 | Frontend Structure |
+| CSS3 | User Interface Styling |
+| SQLite | Database Management |
 | Python-dotenv | Environment Configuration |
-| xhtml2pdf | PDF Generation |
+| xhtml2pdf | PDF Document Generation |
 
 ---
 
-## ◈ Project Structure
+## 04. APPLICATION ARCHITECTURE
 
 ```text
 MAHAKALI_CRM/
 │
-├── accounts/       # Authentication & Profile
-├── customers/      # Customer & Order Management
-├── dashboard/      # Main Dashboard
-├── expenses/       # Expense Management
-├── invoices/       # GST Invoice Management
-├── payments/       # Payment Tracking
-├── reminders/      # Payment Reminders
-├── reports/        # Business Reports
-├── stock/          # Inventory Management
+├── accounts/
+│   └── Authentication & Profile Management
 │
-├── config/         # Django Configuration
-├── templates/      # Shared Templates
+├── customers/
+│   └── Customer & Order Management
 │
-├── backup_db.py    # Database Backup Utility
-├── manage.py       # Django Management
+├── dashboard/
+│   └── Business Dashboard
+│
+├── expenses/
+│   └── Expense Management
+│
+├── invoices/
+│   └── GST Invoice Management
+│
+├── payments/
+│   └── Payment & Outstanding Management
+│
+├── reminders/
+│   └── Payment Reminders
+│
+├── reports/
+│   └── Business Reports
+│
+├── stock/
+│   └── Inventory Management
+│
+├── config/
+│   └── Django Project Configuration
+│
+├── templates/
+│   └── Shared Templates
+│
+├── backup_db.py
+├── manage.py
 ├── requirements.txt
 ├── README.md
 └── .gitignore
@@ -146,29 +160,34 @@ MAHAKALI_CRM/
 
 ---
 
-## ◈ Installation & Setup
+## 05. INSTALLATION & CONFIGURATION
 
-Follow these steps to run the project locally.
+### Prerequisites
 
-### 01 — Clone Repository
+- Python 3.12
+- pip
+- Git
+- Visual Studio Code (Recommended)
+
+### Step 01 — Clone Repository
 
 ```bash
 git clone https://github.com/ravalshubham15/MAHAKALI_CRM.git
 ```
 
-### 02 — Navigate to Project
+### Step 02 — Navigate to Project Directory
 
 ```bash
 cd MAHAKALI_CRM
 ```
 
-### 03 — Create Virtual Environment
+### Step 03 — Create Virtual Environment
 
 ```bash
 python -m venv .venv
 ```
 
-### 04 — Activate Environment
+### Step 04 — Activate Virtual Environment
 
 **Windows PowerShell**
 
@@ -176,107 +195,109 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-### 05 — Install Dependencies
+### Step 05 — Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 06 — Configure Environment Variables
+### Step 06 — Configure Environment Variables
 
-Create a `.env` file in the root directory.
+Create a `.env` file in the project's root directory.
 
 ```env
 SECRET_KEY=your-django-secret-key
 DEBUG=True
 ```
 
-**Important:** Never upload your actual `.env` file or secret key to GitHub.
+**Security Notice:** Never expose or commit your actual Django secret key or `.env` file to a public repository.
 
-### 07 — Apply Database Migrations
+### Step 07 — Apply Database Migrations
 
 ```bash
 python manage.py migrate
 ```
 
-### 08 — Create Administrator
+### Step 08 — Create Administrator Account
 
 ```bash
 python manage.py createsuperuser
 ```
 
-### 09 — Start Development Server
+### Step 09 — Run Development Server
 
 ```bash
 python manage.py runserver
 ```
 
-Open your browser:
+Access the application:
 
 `http://127.0.0.1:8000/`
 
 ---
 
-## ◈ Design Philosophy
+## 06. DESIGN SYSTEM
 
-The interface follows a refined visual direction:
+The application uses a refined corporate visual identity.
 
-- Elegant Ivory backgrounds
-- Champagne Gold accents
-- Clean layouts and organized navigation
-- Minimal and practical user experience
+| Design Element | Style |
+|:---|:---|
+| Primary Background | Elegant Ivory |
+| Accent Colour | Champagne Gold |
+| Text Colour | Charcoal |
+| Interface Style | Minimal & Professional |
+| Layout | Clean and Structured |
 
-The goal is to combine professional aesthetics with everyday business functionality.
-
----
-
-## ◈ Security
-
-- Environment-based Django secret key configuration.
-- `.env` excluded from version control.
-- Virtual environment and local database excluded from Git.
-- Authentication-protected application sections.
+**Design Philosophy:** Professional appearance, simple navigation and practical functionality.
 
 ---
 
-## ◈ Future Scope
+## 07. SECURITY & DATA PROTECTION
 
-Potential future enhancements:
+- Environment-based secret key management.
+- Sensitive configuration excluded from Git.
+- Local database excluded from version control.
+- Virtual environment excluded from Git.
+- Login-protected application sections.
+- Database backup utility.
 
-- Cloud deployment
-- Automated database backups
-- Advanced analytics
-- Additional business automation
-- Enhanced reporting capabilities
+---
+
+## 08. PROJECT STATUS
+
+<kbd>DEVELOPMENT COMPLETED</kbd>
+
+The core business management modules and integrated features have been implemented.
+
+The project is designed to support the daily operational requirements of MAHAKALI GRINDING WORKS.
 
 ---
 
 <div align="center">
 
-<br/>
+## MAHAKALI GRINDING WORKS
 
-### ✦ MAHAKALI GRINDING WORKS ✦
-
-**MAHAKALI CRM**
+### MAHAKALI CRM
 
 *Business Management. Simplified.*
 
 <br/>
 
-[![GitHub Repository](https://img.shields.io/badge/VIEW%20SOURCE%20CODE-GitHub-20232A?style=for-the-badge&logo=github&logoColor=E8C878)](https://github.com/ravalshubham15/MAHAKALI_CRM)
+[![GitHub](https://img.shields.io/badge/EXPLORE%20PROJECT-GITHUB-242424?style=for-the-badge&logo=github&logoColor=D6B45E)](https://github.com/ravalshubham15/MAHAKALI_CRM)
 
 <br/>
 
 ---
 
-<sub>DESIGNED & DEVELOPED BY</sub>
+**DESIGNED & DEVELOPED BY**
 
-# <i>Raval Shubham.</i>
+# RAVAL SHUBHAM
 
-<sub>CRAFTING DIGITAL SOLUTIONS</sub>
+*CRAFTING DIGITAL SOLUTIONS*
 
 <br/>
 
-<sub>Crafted with dedication & attention to detail.</sub>
+**Built with dedication, precision and attention to detail.**
 
 </div>
+

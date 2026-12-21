@@ -101,7 +101,7 @@
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 1000px;
+            min-width: 1150px;
         }
 
         th, td {
@@ -166,6 +166,73 @@
             white-space: nowrap;
         }
 
+        /* WhatsApp Quick Messages */
+
+        .whatsapp-actions {
+            position: relative;
+            display: inline-block;
+        }
+
+        .whatsapp-btn {
+            display: inline-block;
+            padding: 9px 13px;
+            background: #25D366;
+            color: #FFFFFF;
+            text-decoration: none;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .whatsapp-btn:hover {
+            background: #1EAD54;
+        }
+
+        .whatsapp-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            z-index: 10;
+            min-width: 190px;
+            padding: 8px;
+            margin-top: 5px;
+            background: #FFFFFF;
+            border: 1px solid #E8E2D5;
+            border-radius: 8px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.12);
+        }
+
+        .whatsapp-actions[open] .whatsapp-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .whatsapp-menu a {
+            display: block;
+            padding: 10px 12px;
+            color: #292929;
+            background: #F8F6F0;
+            border: 1px solid #E8E2D5;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .whatsapp-menu a:hover {
+            background: #EDE5D4;
+        }
+
+        .no-whatsapp {
+            color: #999;
+            font-size: 12px;
+        }
+
         @media (max-width: 600px) {
             body {
                 padding: 15px;
@@ -197,7 +264,9 @@
     <div class="header">
         <div>
             <h1>Orders Management</h1>
-            <div class="subtitle">Manage customer orders and track their status.</div>
+            <div class="subtitle">
+                Manage customer orders and track their status.
+            </div>
         </div>
 
         <a href="{% url 'customers:add_order' %}" class="btn">
@@ -234,6 +303,7 @@
                     <th>Total Amount</th>
                     <th>Order Date</th>
                     <th>Status</th>
+                    <th>WhatsApp</th>
                 </tr>
             </thead>
 
@@ -242,22 +312,85 @@
                 {% for order in orders %}
 
                 <tr>
-                    <td class="order-number">{{ order.order_number }}</td>
-                    <td>{{ order.customer.name }}</td>
-                    <td>{{ order.material_details }}</td>
-                    <td>{{ order.quantity }}</td>
-                    <td>₹{{ order.rate_per_kg }}</td>
-                    <td class="amount">₹{{ order.total_amount }}</td>
-                    <td>{{ order.order_date|date:"d-m-Y" }}</td>
-                    <td>
-                        <span class="status">{{ order.status }}</span>
+
+                    <td class="order-number">
+                        {{ order.order_number }}
                     </td>
+
+                    <td>
+                        {{ order.customer.name }}
+                    </td>
+
+                    <td>
+                        {{ order.material_details }}
+                    </td>
+
+                    <td>
+                        {{ order.quantity }}
+                    </td>
+
+                    <td>
+                        ₹{{ order.rate_per_kg }}
+                    </td>
+
+                    <td class="amount">
+                        ₹{{ order.total_amount }}
+                    </td>
+
+                    <td>
+                        {{ order.order_date|date:"d-m-Y" }}
+                    </td>
+
+                    <td>
+                        <span class="status">
+                            {{ order.status }}
+                        </span>
+                    </td>
+
+                    <td>
+
+                        {% if order.whatsapp_messages %}
+
+                        <details class="whatsapp-actions">
+
+                            <summary class="whatsapp-btn">
+                                Quick WhatsApp ▾
+                            </summary>
+
+                            <div class="whatsapp-menu">
+
+                                {% for message in order.whatsapp_messages %}
+
+                                <a
+                                    href="{{ message.url }}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    {{ message.label }}
+                                </a>
+
+                                {% endfor %}
+
+                            </div>
+
+                        </details>
+
+                        {% else %}
+
+                        <span class="no-whatsapp">
+                            No WhatsApp
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
                 </tr>
 
                 {% empty %}
 
                 <tr>
-                    <td colspan="8" class="empty">
+                    <td colspan="9" class="empty">
                         No orders found.
                     </td>
                 </tr>
